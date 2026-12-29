@@ -272,6 +272,19 @@ export function ArtifactViewer({ host: initialHost, path }: { host: string; path
               ))}
             </ul>
           </section>
+        ) : file.type === 'video/mp4' ? (
+          <video
+            key={content}
+            className="artifactVideo"
+            aria-label={path.split('/').at(-1)}
+            controls
+            playsInline
+            preload="metadata"
+            src={content}
+            onError={() =>
+              setError('This video could not be played. Try reloading or use Download.')
+            }
+          />
         ) : pagination ? (
           canCopy ? (
             <LargeTextPreview key={download} url={download} />

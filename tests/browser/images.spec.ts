@@ -168,7 +168,7 @@ test('sandbox links and Markdown images resolve on the conversation host', async
     updatedAt: 1,
   };
   const text =
-    '[First](sandbox:/mnt/data/first%20image.png)\n\n![Second](sandbox:/mnt/data/second.png)\n\n[Bundle](sandbox:/mnt/data/all.zip)\n\n[Unsupported](unknown:foo)';
+    '[First](sandbox:/mnt/data/first%20image.png)\n\n![Second](sandbox:/mnt/data/second.png)\n\n[Bundle](sandbox:/mnt/data/all.zip)\n\n[Unsupported](unknown:foo)\n\n[Watch](sandbox:/mnt/data/test%20clip.MP4) [Again](/mnt/data/test%20clip.MP4)';
   const turn = {
     id: 't',
     status: 'completed',
@@ -229,6 +229,17 @@ test('sandbox links and Markdown images resolve on the conversation host', async
   );
   await expect(page.getByText('Unsupported', { exact: true })).toBeVisible();
   await expect(page.getByRole('link', { name: 'Unsupported' })).toHaveCount(0);
+  const video = page.locator('.videoPreview video');
+  await expect(video).toHaveCount(1);
+  await expect(video).toHaveAttribute('src', source('/mnt/data/test clip.MP4'));
+  await expect(video).toHaveAttribute('preload', 'none');
+  await expect(video).toHaveAttribute('playsinline', '');
+  await expect(video).toHaveJSProperty('controls', true);
+  await expect(page.getByRole('link', { name: 'Watch' })).toHaveAttribute(
+    'href',
+    '/hosts/h/files?path=%2Fmnt%2Fdata%2Ftest%20clip.MP4',
+  );
+  const player = await video.elementHandle();
   // Both kinds of preview must stay mounted when the transcript updates.
   const previews = page.locator('.replyImage');
   await expect(previews).toHaveCount(2);
@@ -236,5 +247,6 @@ test('sandbox links and Markdown images resolve on the conversation host', async
   for (const image of images) await image.evaluate((el) => (el as HTMLImageElement).decode());
   updateReply();
   await expect(page.getByText('Updated reply', { exact: true })).toBeVisible();
+  expect(await player!.evaluate((el) => el.isConnected)).toBe(true);
   for (const image of images) expect(await image.evaluate((el) => el.isConnected)).toBe(true);
 });

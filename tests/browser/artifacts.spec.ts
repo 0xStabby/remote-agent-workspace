@@ -49,3 +49,28 @@ test('legacy report links resolve to their host and relative reports open in the
   await page.setViewportSize({ width: 390, height: 844 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
+
+test('mobile MP4 viewer offers inline controls and a download fallback', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.routeWebSocket('**/api/events', () => {});
+  await page.route('**/api/**', async (route) => {
+    if (await workspaceMock(route)) return;
+    const path = new URL(route.request().url()).pathname;
+    if (path === '/api/artifacts/content') return route.fulfill({ status: 404 });
+    await route.fulfill({
+      json:
+        path === '/api/auth/status'
+          ? { authenticated: true }
+          : path === '/api/artifacts/read'
+            ? { path: '/clip.mp4', type: 'video/mp4', data: '' }
+            : { hosts: [], projects: [], requests: [], preferences: {} },
+    });
+  });
+  await page.goto('/hosts/app-dev/files?path=%2Fclip.mp4');
+  const video = page.locator('video');
+  await expect(video).toBeInViewport({ ratio: 1 });
+  await expect(video).toHaveJSProperty('controls', true);
+  await expect(video).toHaveAttribute('playsinline', '');
+  await expect(page.getByRole('alert')).toContainText('could not be played');
+  await expect(page.getByRole('link', { name: 'Download' })).toHaveAttribute('href', /download=1$/);
+});

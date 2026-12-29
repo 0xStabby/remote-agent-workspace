@@ -1,3 +1,4 @@
+import { artifactUrl } from '../lib/artifacts';
 import React, { useEffect, useRef, useState } from 'react';
 import './link-previews.css';
 type Preview = { title: string; description: string; siteName: string; image?: string };
@@ -75,15 +76,56 @@ function Card({ url }: { url: string }) {
     </div>
   );
 }
-export function MessageLinks({ children, text }: { children: React.ReactNode; text: string }) {
+function VideoCard({ host, path }: { host: string; path: string }) {
+  const [failed, setFailed] = useState(false);
+  const name = path.split('/').at(-1);
+  return (
+    <figure className="videoPreview">
+      <video
+        controls
+        playsInline
+        preload="none"
+        aria-label={name}
+        src={'/api/artifacts/content?' + new URLSearchParams({ host, path })}
+        onError={() => setFailed(true)}
+      />
+      <figcaption>
+        {failed && <span role="alert">Playback failed. Open the file to download it. </span>}
+        <a href={artifactUrl(host, path)} target="_blank" rel="noreferrer">
+          {name} ↗
+        </a>
+      </figcaption>
+    </figure>
+  );
+}
+
+export function MessageLinks({
+  children,
+  text,
+  host,
+}: {
+  children: React.ReactNode;
+  text: string;
+  host?: string;
+}) {
   const ref = useRef<HTMLDivElement>(null),
+    [videos, setVideos] = useState<string[]>([]),
     [urls, setUrls] = useState<string[]>([]);
   useEffect(() => {
     const found = new Set<string>();
+    const clips = new Set<string>();
+    const viewer = host && artifactUrl(host, '');
     for (const a of ref.current?.querySelectorAll<HTMLAnchorElement>('a[href]') || []) {
       if (a.closest('pre')) continue;
       try {
-        const u = new URL(a.getAttribute('href') || '');
+        const href = a.getAttribute('href') || '';
+        if (viewer && href.startsWith(viewer)) {
+          const path = new URL(href, location.origin).searchParams.get('path');
+          if (path?.startsWith('/') && /\.mp4$/i.test(path)) clips.add(path);
+          continue;
+        }
+        if (found.size === 3) continue;
+        const u = new URL(href);
         if (
           !['http:', 'https:'].includes(u.protocol) ||
           u.username ||
@@ -93,17 +135,21 @@ export function MessageLinks({ children, text }: { children: React.ReactNode; te
           continue;
         u.hash = '';
         found.add(u.href);
-        if (found.size === 3) break;
       } catch {}
     }
+    setVideos([...clips]);
     const next = [...found];
     setUrls((old) => (JSON.stringify(old) === JSON.stringify(next) ? old : next));
-  }, [text]);
+  }, [text, host]);
   return (
     <>
       <div ref={ref}>{children}</div>
-      {urls.length > 0 && (
+      {(urls.length > 0 || videos.length > 0) && (
         <div className="linkPreviews">
+          {host &&
+            videos.map((path) => (
+              <VideoCard key={artifactUrl(host, path)} host={host} path={path} />
+            ))}
           {urls.map((url) => (
             <Card key={url} url={url} />
           ))}

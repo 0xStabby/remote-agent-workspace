@@ -59,6 +59,14 @@
   overflow-wrap: anywhere;
   line-height: 1.6;
 }
+.artifactVideo {
+  display: block;
+  width: 100%;
+  max-height: calc(100dvh - 180px);
+  min-height: 160px;
+  object-fit: contain;
+  background: black;
+}
 .artifactHtml {
   width: 100%;
   height: calc(100dvh - 140px);

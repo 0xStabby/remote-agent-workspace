@@ -88,7 +88,7 @@ function ReplyMarkdown({ text, host, cwd }: { text: string; host: string; cwd?: 
     return conversationFileHref(defaultUrlTransform(url), host, cwd) || '';
   }
   return (
-    <MessageLinks text={text}>
+    <MessageLinks text={text} host={host}>
       <ChatMarkdown
         remarkPlugins={[remarkCodeLinks]}
         urlTransform={resolve}
