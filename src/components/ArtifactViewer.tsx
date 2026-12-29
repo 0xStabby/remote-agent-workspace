@@ -1,6 +1,8 @@
 import React, { useEffect, useState, useRef, useLayoutEffect, lazy, Suspense } from 'react';
 import Markdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
+import rehypeRaw from 'rehype-raw';
+import rehypeSanitize from 'rehype-sanitize';
 import { Check, Copy } from 'lucide-react';
 import { api, decode } from '../lib/api';
 import { artifactUrl, localFileLink } from '../lib/artifacts';
@@ -316,7 +318,7 @@ export function ArtifactViewer({ host: initialHost, path }: { host: string; path
         ) : file.type === 'text/markdown' ? (
           <article className="artifactMarkdown">
             <Markdown
-              skipHtml
+              rehypePlugins={[rehypeRaw, rehypeSanitize]}
               remarkPlugins={[remarkGfm]}
               components={{
                 a: ({ href: link, children }) => (
@@ -324,8 +326,13 @@ export function ArtifactViewer({ host: initialHost, path }: { host: string; path
                     {children}
                   </a>
                 ),
-                img: ({ src, alt }) => (
-                  <img src={image(typeof src === 'string' ? src : undefined)} alt={alt || ''} />
+                img: ({ src, alt, width, title }) => (
+                  <img
+                    src={image(typeof src === 'string' ? src : undefined)}
+                    alt={alt || ''}
+                    width={width}
+                    title={title}
+                  />
                 ),
               }}
             >

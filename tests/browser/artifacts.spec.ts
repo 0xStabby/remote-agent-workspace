@@ -74,3 +74,59 @@ test('mobile MP4 viewer offers inline controls and a download fallback', async (
   await expect(page.getByRole('alert')).toContainText('could not be played');
   await expect(page.getByRole('link', { name: 'Download' })).toHaveAttribute('href', /download=1$/);
 });
+
+test('shared Markdown shows linked HTML and Markdown images from the file host', async ({
+  page,
+}) => {
+  const markdown = [
+    '<p align="center"><a href="https://example.com/project"><img src="assets/card one.png?v=2" width="404" alt="Project card" onload="document.title=123"></a></p>',
+    '![Banner](./assets/banner.png)',
+    '<script>document.title=123</script><iframe src="about:blank"></iframe>',
+  ].join('\n\n');
+  await page.routeWebSocket('**/api/events', () => {});
+  await page.route('**/api/**', async (route) => {
+    if (await workspaceMock(route)) return;
+    const url = new URL(route.request().url());
+    if (url.pathname === '/api/artifacts/content') {
+      expect(url.searchParams.get('host')).toBe('dev');
+      expect(['/project/assets/card one.png', '/project/assets/banner.png']).toContain(
+        url.searchParams.get('path'),
+      );
+      return route.fulfill({ path: 'public/apple-touch-icon.png', contentType: 'image/png' });
+    }
+    const json =
+      url.pathname === '/api/auth/status'
+        ? { authenticated: true }
+        : url.pathname === '/api/state'
+          ? { hosts: [], projects: [], requests: [], preferences: {} }
+          : url.pathname === '/api/artifacts/read'
+            ? {
+                path: '/project/README.md',
+                type: 'text/markdown',
+                data: Buffer.from(markdown).toString('base64'),
+              }
+            : {};
+    await route.fulfill({ json });
+  });
+  await page.goto('/hosts/dev/files?path=%2Fproject%2FREADME.md');
+  const article = page.locator('.artifactMarkdown');
+  const card = article.getByAltText('Project card');
+  await expect(card).toHaveJSProperty('complete', true);
+  await expect(card).toHaveCSS('width', '404px');
+  await expect(article.locator('p[align=center] a')).toHaveAttribute(
+    'href',
+    'https://example.com/project',
+  );
+  await expect(article.locator('script, iframe, [onload]')).toHaveCount(0);
+  await expect
+    .poll(() =>
+      article
+        .locator('img')
+        .evaluateAll(
+          (images) => images.filter((i) => (i as HTMLImageElement).naturalWidth > 0).length,
+        ),
+    )
+    .toBe(2);
+  await page.setViewportSize({ width: 390, height: 844 });
+  expect(await article.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
+});
