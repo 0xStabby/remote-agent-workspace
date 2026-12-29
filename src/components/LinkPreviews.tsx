@@ -1,7 +1,13 @@
 import { artifactUrl } from '../lib/artifacts';
 import React, { useEffect, useRef, useState } from 'react';
 import './link-previews.css';
-type Preview = { title: string; description: string; siteName: string; image?: string };
+type Preview = {
+  title: string;
+  description: string;
+  siteName: string;
+  image?: string;
+  icon?: string;
+};
 const pending = new Map<string, Promise<Preview | null>>();
 let queue = Promise.resolve();
 function load(url: string) {
@@ -28,8 +34,10 @@ function load(url: string) {
   return result;
 }
 function Card({ url }: { url: string }) {
+  const host = new URL(url).hostname;
   const ref = useRef<HTMLDivElement>(null),
     [preview, setPreview] = useState<Preview | null>(null),
+    [iconFailed, setIconFailed] = useState(false),
     [imageFailed, setImageFailed] = useState(false);
   useEffect(() => {
     let alive = true;
@@ -64,12 +72,32 @@ function Card({ url }: { url: string }) {
             <img src={preview.image} alt="" loading="lazy" onError={() => setImageFailed(true)} />
           )}
           <span className="linkPreviewText">
-            <span className="linkPreviewSite">{preview.siteName}</span>
-            {preview.title && <strong>{preview.title}</strong>}
+            <span className="linkPreviewHeading">
+              {preview.icon && !iconFailed && (
+                <img
+                  className="linkPreviewIcon"
+                  src={preview.icon}
+                  alt=""
+                  loading="lazy"
+                  onError={() => setIconFailed(true)}
+                />
+              )}
+              <span className="linkPreviewIdentity">
+                <strong>{preview.title || preview.siteName || host}</strong>
+                <span className="linkPreviewHost">
+                  {preview.siteName &&
+                  preview.siteName !== host &&
+                  preview.siteName !== preview.title &&
+                  preview.title
+                    ? preview.siteName + ' · '
+                    : ''}
+                  {host}
+                </span>
+              </span>
+            </span>
             {preview.description && (
               <span className="linkPreviewDescription">{preview.description}</span>
             )}
-            <span className="linkPreviewHost">{new URL(url).hostname}</span>
           </span>
         </a>
       )}

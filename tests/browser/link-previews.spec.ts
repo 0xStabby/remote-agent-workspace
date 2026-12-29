@@ -53,6 +53,7 @@ for (const width of [1280, 390])
                 description: 'An interesting description',
                 siteName: 'Example',
                 image: '/broken-preview.jpg',
+                icon: '/apple-touch-icon.png',
               },
         };
       if (path === '/api/models') result = { data: [] };
@@ -66,7 +67,11 @@ for (const width of [1280, 390])
       'href',
       'https://example.com/post',
     );
-    await expect(page.locator('.linkPreview img')).toHaveCount(0);
+    await expect(page.locator('.linkPreview > img')).toHaveCount(0);
+    await expect(page.locator('.linkPreviewIcon')).toHaveCount(2);
+    await expect(page.locator('.linkPreviewIcon').first()).toHaveCSS('width', '32px');
+    await page.locator('.linkPreviewIcon').first().dispatchEvent('error');
+    await expect(page.locator('.linkPreviewIcon')).toHaveCount(1);
     await expect(
       page.getByRole('link', { name: 'https://blocked.example/page', exact: true }),
     ).toBeVisible();

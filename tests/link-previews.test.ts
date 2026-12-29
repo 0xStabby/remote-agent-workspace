@@ -101,6 +101,8 @@ it('refetches changed metadata and images without caching failures or image resp
     html = '<title>After</title><meta property="og:image" content="/new.png">';
     const response = await request(),
       preview = response.json().preview;
+    expect(preview.icon).toMatch(/^\/api\/link-preview\/image\?id=/);
+    expect(preview.icon).not.toBe(preview.image);
     expect(preview.title).toBe('After');
     expect(reads).toBe(2);
     expect(response.headers['cache-control']).toBe('no-store');
@@ -150,4 +152,14 @@ it('shares only in-flight reads and retries failures on the next request', async
   } finally {
     await app.close();
   }
+});
+
+it('prefers touch icons and skips unsupported or unsafe links', () => {
+  const base = 'https://example.com/a/post';
+  const html =
+    '<link rel="shortcut icon" href="icon.png"><link rel="apple-touch-icon" href="javascript:bad"><link rel="apple-touch-icon" href="/icon.svg">';
+  expect(parsePreview(html, base).icon).toBe('https://example.com/a/icon.png');
+  expect(parsePreview(html + '<link rel="apple-touch-icon" href="/app.png?v=2">', base).icon).toBe(
+    'https://example.com/app.png?v=2',
+  );
 });

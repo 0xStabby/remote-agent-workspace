@@ -1,4 +1,4 @@
-type Card = { title: string; description: string; siteName: string; image?: string };
+type Card = { title: string; description: string; siteName: string; image?: string; icon?: string };
 export interface PreviewProvider {
   matches(url: URL): boolean;
   metadata(url: URL): Promise<Card | null>;
@@ -80,7 +80,7 @@ export function requestPreview(
         headers: {
           'User-Agent': 'CodexWorkspace-LinkPreview/1.0',
           Accept: image
-            ? 'image/png,image/jpeg,image/webp,image/gif'
+            ? 'image/png,image/jpeg,image/webp,image/gif,image/x-icon,image/vnd.microsoft.icon'
             : 'text/html,application/xhtml+xml',
           'Accept-Encoding': 'identity',
         },
@@ -101,7 +101,7 @@ export function requestPreview(
         if (
           res.statusCode !== 200 ||
           !(image
-            ? /^image\/(png|jpeg|webp|gif)$/.test(type)
+            ? /^image\/(png|jpeg|webp|gif|x-icon|vnd\.microsoft\.icon)$/.test(type)
             : ['text/html', 'application/xhtml+xml'].includes(type))
         ) {
           res.destroy();
@@ -136,9 +136,28 @@ export function parsePreview(html: string, base: string) {
   const meta = new Map<string, string>();
   let title = '',
     inTitle = false;
+  let icon: string | undefined,
+    priority = 0;
   const parser = new Parser(
     {
       onopentag(name, attrs) {
+        if (name === 'link' && attrs.href) {
+          const rel = (attrs.rel || '').toLowerCase().split(/\s+/);
+          const rank = rel.some((token) => /^apple-touch-icon(-precomposed)?$/.test(token))
+            ? 2
+            : rel.includes('icon')
+              ? 1
+              : 0;
+          if (rank > priority && attrs.type?.toLowerCase() !== 'image/svg+xml') {
+            try {
+              const candidate = previewUrl(new URL(attrs.href, base).href);
+              if (!/\.svg$/i.test(candidate.pathname)) {
+                icon = candidate.href;
+                priority = rank;
+              }
+            } catch {}
+          }
+        }
         if (name === 'title') inTitle = true;
         if (name === 'meta') {
           const key = (attrs.property || attrs.name || '').toLowerCase();
@@ -171,6 +190,7 @@ export function parsePreview(html: string, base: string) {
     ),
     siteName: clean(meta.get('og:site_name') || new URL(base).hostname, 100),
     image,
+    icon,
   };
 }
 export function linkPreviewRoutes(
@@ -195,6 +215,7 @@ export function linkPreviewRoutes(
         else {
           const result = await fetcher(url);
           value = parsePreview(result.bytes.toString('utf8'), result.url);
+          value.icon ??= new URL('/favicon.ico', result.url).href;
         }
         if (value && !value.title && !value.description && !value.image) value = null;
       } catch {
@@ -220,18 +241,20 @@ export function linkPreviewRoutes(
       return { preview: null };
     }
     const value = await metadata(url);
-    let image: string | undefined;
-    if (value?.image) {
+    function proxy(image?: string) {
+      if (!image) return undefined;
       const id = randomUUID();
       if (imageSources.size >= 300) imageSources.delete(imageSources.keys().next().value!);
       imageSources.set(id, {
         expires: Date.now() + 3600000,
-        image: value.image,
+        image,
         privateSite: trusted?.matches(new URL(url)) ?? false,
       });
-      image = '/api/link-preview/image?' + new URLSearchParams({ id });
+      return '/api/link-preview/image?' + new URLSearchParams({ id });
     }
-    return { preview: value ? { ...value, image } : null };
+    return {
+      preview: value ? { ...value, image: proxy(value.image), icon: proxy(value.icon) } : null,
+    };
   });
   app.get('/api/link-preview/image', async (r, reply) => {
     reply.header('Cache-Control', 'no-store');
