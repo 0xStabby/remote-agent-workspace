@@ -2,7 +2,7 @@ import { TabActivity } from './TabActivity';
 import { ForkIcon } from './ForkIcon';
 import React, { useCallback, useEffectEvent, useLayoutEffect, useRef, useState } from 'react';
 import { Actions, DockLocation, Model, Layout, type Action } from 'flexlayout-react';
-import { X, ExternalLink, PanelLeftClose, Wrench, MoreHorizontal } from 'lucide-react';
+import { X, CopyX, ExternalLink, PanelLeftClose, Wrench, MoreHorizontal } from 'lucide-react';
 import { startGroupDrag, endGroupDrag } from '../lib/group-drag';
 import { keyOf } from '../lib/api';
 import { ordinaryClick, sessionPath } from '../hooks/useRoute';
@@ -274,6 +274,31 @@ export function ConversationWorkspace({
   function close(id: string) {
     model.doAction(Actions.deleteTab(id));
   }
+  function closePaneButton(ids: string[]) {
+    if (ids.length < 2) return null;
+    const label = `Close pane and all ${ids.length} tabs`;
+    return (
+      <button
+        key="close-pane"
+        className="conversationClose"
+        title={label}
+        aria-label={label}
+        onPointerDown={(e) => e.stopPropagation()}
+        onClick={(e) => {
+          e.stopPropagation();
+          const owner = e.currentTarget.ownerDocument.defaultView;
+          if (!owner?.confirm(`${label}? Chats stay in history and running tasks continue.`))
+            return;
+          // FlexLayout's deleteTabset skips tabs with custom close controls.
+          // Only the final deletion should update the workspace and route.
+          mutate(() => ids.slice(0, -1).forEach(close), false);
+          close(ids[ids.length - 1]);
+        }}
+      >
+        <CopyX size={15} />
+      </button>
+    );
+  }
   return (
     <div
       className="conversationWorkspace"
@@ -382,6 +407,13 @@ export function ConversationWorkspace({
               );
             })}
           </div>
+          {closePaneButton(
+            model
+              .getNodeById(focusedTab)
+              ?.getParent()
+              ?.getChildren()
+              .map((tab) => tab.getId()) || [],
+          )}
           {onAddWidget && (
             <button className="conversationClose" aria-label="Add widget" onClick={onAddWidget}>
               ＋
@@ -403,6 +435,10 @@ export function ConversationWorkspace({
             narrow && action.type === Actions.MAXIMIZE_TOGGLE ? undefined : action
           }
           onRenderTabSet={(node, values) => {
+            if (!narrow && node.getType() === 'tabset') {
+              const button = closePaneButton(node.getChildren().map((tab) => tab.getId()));
+              if (button) values.buttons.push(button);
+            }
             if (onAddWidget && !narrow)
               values.stickyButtons.push(
                 <button

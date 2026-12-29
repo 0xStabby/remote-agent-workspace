@@ -424,3 +424,73 @@ test('whole tab group pops out together and blocked popups keep conversations ac
   await expect(page.locator('.conversationTabLink:visible')).toHaveCount(2);
   await expect(page.getByRole('button', { name: 'Return all to workspace' })).toHaveCount(0);
 });
+
+test('close pane confirms once and preserves the other split across reload', async ({ page }) => {
+  await mock(page);
+  await page.goto('/hosts/host/sessions/one');
+  await expect(pane(page, 'one')).toBeVisible();
+  await open(page, 'two');
+  await open(page, 'three');
+  await dockRight(page, 'Conversation three');
+  const close = page.getByRole('button', { name: 'Close pane and all 2 tabs' });
+  page.once('dialog', (dialog) => dialog.dismiss());
+  await close.click();
+  await expect(close).toBeVisible();
+  page.once('dialog', (dialog) => dialog.accept());
+  await close.click();
+  await expect
+    .poll(async () => groups(await saved(page)).flatMap((g) => g.children.map((t: any) => t.id)))
+    .toEqual(['host:three']);
+  await expect(page).toHaveURL(/sessions\/three$/);
+  await expect(page.getByText('Saved across devices', { exact: true })).toBeVisible();
+  await page.reload();
+  await expect(pane(page, 'three')).toBeVisible();
+  await expect(page.locator('[data-root-conversation]:visible')).toHaveCount(1);
+});
+
+test('mobile can clear the last pane and reopen a chat', async ({ page }) => {
+  await mock(page);
+  await page.goto('/hosts/host/sessions/one');
+  await expect(pane(page, 'one')).toBeVisible();
+  await open(page, 'two');
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(page.locator('.mobileConversationTabs')).toBeVisible();
+  page.once('dialog', (dialog) => dialog.accept());
+  await page.getByRole('button', { name: 'Close pane and all 2 tabs' }).click();
+  await expect(page.getByText('Choose a session to get started.')).toBeVisible();
+  await page.getByRole('button', { name: 'Browse sessions' }).click();
+  await page.locator('.cardBody').filter({ hasText: 'Conversation one' }).click();
+  await expect(pane(page, 'one')).toBeVisible();
+});
+
+test('narrow desktop splits leave room to read and expose details and controls', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1120, height: 820 });
+  await mock(page);
+  await page.goto('/hosts/host/sessions/one');
+  await expect(pane(page, 'one')).toBeVisible();
+  await open(page, 'two');
+  await dockRight(page, 'Conversation two');
+  const chat = pane(page, 'one').locator('.chat');
+  await expect(chat).toBeVisible();
+  const title = chat.locator('.chatHeader h2');
+  await title.evaluate((el) => {
+    el.textContent = 'Long conversation title '.repeat(10);
+  });
+  expect((await chat.locator('.chatHeader').boundingBox())!.height).toBeLessThan(50);
+  expect((await chat.locator('.composer').boundingBox())!.height).toBeLessThan(90);
+  expect((await chat.locator('.transcript').boundingBox())!.height).toBeGreaterThan(
+    (await chat.boundingBox())!.height * 0.7,
+  );
+  const details = chat.getByRole('button', { name: 'Conversation details' });
+  await details.click();
+  await expect(chat.getByLabel('Working directory', { exact: true })).toBeVisible();
+  await details.click();
+  await chat.getByRole('button', { name: 'Conversation controls', exact: true }).click();
+  await expect(chat.getByLabel('Conversation permissions')).toBeVisible();
+  const input = chat.getByLabel('Message Codex');
+  await input.fill('Draft');
+  await expect(chat.getByLabel('Conversation permissions')).not.toBeVisible();
+  expect((await input.boundingBox())!.height).toBeGreaterThan(40);
+});

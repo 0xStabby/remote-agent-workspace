@@ -1,11 +1,166 @@
-/* Phone conversation chrome: keep reading space, reveal secondary controls on demand. */
-.mobileDetailsToggle,
-.composerControlsToggle,
-.composerSettingsHeading {
+/* Use the same compact chat controls in desktop splits and on phones. */
+.chat {
+  container: conversation / size;
+}
+.chat .chatPictures {
+  display: grid;
+  padding: 6px;
+  border: 0;
+  background: none;
+}
+.chat .chatHeader.showDetails > div {
+  max-height: 35cqh;
+  overflow: auto;
+  overflow-wrap: anywhere;
+}
+.chat .composer textarea {
+  display: block;
+}
+@container conversation (max-width: 480px) {
+  .composerControlsToggle span {
+    display: none;
+  }
+  .chat .transcript {
+    padding: 12px;
+  }
+}
+.conversationPane .chatHeader,
+.chatHeader {
+  padding: 3px 10px;
+  align-items: center;
+  gap: 5px;
+  min-height: 36px;
+  position: relative;
+}
+.chatHeader h2 {
+  margin: 0;
+  font-size: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.chatHeader .eyebrow,
+.chatHeader .conversationDirectory {
   display: none;
 }
+.mobileDetailsToggle {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  background: none;
+  border: 0;
+  padding: 8px;
+}
+.chatHeader.showDetails .eyebrow,
+.chatHeader.showDetails .conversationDirectory {
+  display: block;
+}
+.chatHeader.showDetails h2 {
+  white-space: normal;
+}
+.chatHeader.showDetails {
+  padding: 8px 10px;
+  align-items: flex-start;
+}
+.sessionMenu[open] {
+  position: absolute;
+  right: 8px;
+  top: 3px;
+  padding: 4px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: 0 8px 20px #0008;
+}
+.chat .composer {
+  position: relative;
+  margin: 4px 8px max(4px, env(safe-area-inset-bottom));
+  padding: 5px 6px;
+}
+.chat .composer textarea {
+  font-size: 13px;
+  line-height: 1.4;
+  min-height: 40px;
+  height: 40px;
+  max-height: 120px;
+  resize: vertical;
+  padding: 8px 5px;
+}
+@media (min-width: 701px) {
+  .chat .composer textarea {
+    min-height: 32px;
+    height: 32px;
+    padding: 6px;
+  }
+  .chat .composer textarea:not(:placeholder-shown):focus {
+    min-height: clamp(32px, 12cqh, 96px);
+  }
+  .chat .composerFooter > button {
+    min-height: 28px;
+    padding: 5px 8px;
+  }
+}
+.chat .composer > small {
+  display: none;
+}
+.composerFooter {
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.composerFooter > button {
+  min-height: 36px;
+  padding: 6px 9px;
+}
+.composerFooter .composerControlsToggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+}
 .composerSettingsPanel {
-  display: contents;
+  display: none;
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  z-index: 12;
+  padding: 10px;
+  background: #182129;
+  border: 1px solid #40515e;
+  border-radius: 10px;
+  box-shadow: 0 8px 24px #0008;
+  max-height: min(360px, 50cqh);
+  max-width: 380px;
+  overflow: auto;
+}
+.composerSettingLabel {
+  display: block;
+  margin-bottom: -5px;
+  color: #aab8c8;
+  font-size: 11px;
+}
+.composerSettingsPanel.isOpen {
+  display: grid;
+  gap: 8px;
+}
+.composerSettingsHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+}
+.composerSettingsHeading button {
+  padding: 4px;
+  display: grid;
+  place-items: center;
+}
+.composerFooter .composerSettingsPanel .customSelect {
+  max-width: none;
+  width: 100%;
+}
+.composerFooter .composerSettingsPanel .selectTrigger {
+  font-size: 13px;
+  min-height: 36px;
 }
 .conversationProvider,
 .conversationRuntime {
@@ -16,9 +171,7 @@
 .conversationRuntime {
   line-height: 1.4;
 }
-.composerSettingLabel {
-  display: none;
-}
+
 @media (max-width: 700px) {
   .app {
     height: var(--mobile-height, 100dvh);
@@ -142,54 +295,6 @@
   .topbar .primary {
     padding: 8px;
   }
-  .conversationPane .chatHeader,
-  .chatHeader {
-    padding: 3px 10px;
-    align-items: center;
-    gap: 5px;
-    min-height: 36px;
-    position: relative;
-  }
-  .chatHeader h2 {
-    margin: 0;
-    font-size: 12px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .chatHeader .eyebrow,
-  .chatHeader .conversationDirectory {
-    display: none;
-  }
-  .mobileDetailsToggle {
-    display: grid;
-    place-items: center;
-    flex-shrink: 0;
-    background: none;
-    border: 0;
-    padding: 8px;
-  }
-  .chatHeader.showDetails .eyebrow,
-  .chatHeader.showDetails .conversationDirectory {
-    display: block;
-  }
-  .chatHeader.showDetails h2 {
-    white-space: normal;
-  }
-  .chatHeader.showDetails {
-    padding: 8px 10px;
-    align-items: flex-start;
-  }
-  .sessionMenu[open] {
-    position: absolute;
-    right: 8px;
-    top: 3px;
-    padding: 4px;
-    background: var(--panel);
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    box-shadow: 0 8px 20px #0008;
-  }
   .transcript {
     padding: 12px;
   }
@@ -201,83 +306,6 @@
   .message.user {
     padding: 10px 12px;
     margin-bottom: 18px;
-  }
-  .conversationPane .composer,
-  .composer {
-    position: relative;
-    margin: 4px 8px max(4px, env(safe-area-inset-bottom));
-    padding: 5px 6px;
-  }
-  .conversationPane .composer textarea,
-  .composer textarea {
-    font-size: 16px;
-    line-height: 1.4;
-    min-height: 40px;
-    height: 40px;
-    max-height: 120px;
-    resize: vertical;
-    padding: 8px 5px;
-  }
-  .composer > small {
-    display: none;
-  }
-  .composerFooter {
-    flex-wrap: nowrap;
-    gap: 4px;
-  }
-  .composerFooter > button {
-    min-height: 36px;
-    padding: 6px 9px;
-  }
-  .composerFooter .composerControlsToggle {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 11px;
-  }
-  .composerSettingsPanel {
-    display: none;
-    position: absolute;
-    bottom: calc(100% + 6px);
-    left: 0;
-    right: 0;
-    z-index: 12;
-    padding: 10px;
-    background: #182129;
-    border: 1px solid #40515e;
-    border-radius: 10px;
-    box-shadow: 0 8px 24px #0008;
-    max-height: 50dvh;
-    overflow: auto;
-  }
-  .composerSettingLabel {
-    display: block;
-    margin-bottom: -5px;
-    color: #aab8c8;
-    font-size: 11px;
-  }
-  .composerSettingsPanel.isOpen {
-    display: grid;
-    gap: 8px;
-  }
-  .composerSettingsHeading {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    font-size: 12px;
-  }
-  .composerSettingsHeading button {
-    padding: 4px;
-    display: grid;
-    place-items: center;
-  }
-  .composerFooter .composerSettingsPanel .customSelect {
-    max-width: none;
-    width: 100%;
-  }
-  .composerFooter .composerSettingsPanel .selectTrigger {
-    font-size: 13px;
-    min-height: 36px;
   }
   .replyActivity {
     padding: 5px 9px;

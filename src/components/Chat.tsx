@@ -11,7 +11,7 @@ import { CopyChatId } from './CopyChatId';
 import { Select } from './Select';
 import React, { useEffectEvent, useEffect, useLayoutEffect, useRef, useState } from 'react';
 
-import { ArrowDown, Paperclip, X, SlidersHorizontal, Info } from 'lucide-react';
+import { ArrowDown, Paperclip, X, SlidersHorizontal, Info, Images } from 'lucide-react';
 import { api, keyOf } from '../lib/api';
 import type { Session, Turn, Pending } from '../lib/types';
 import { ReplyActivity } from './ReplyActivity';
@@ -605,6 +605,7 @@ export function Chat({
         <button
           type="button"
           className="mobileDetailsToggle"
+          title="Conversation details"
           aria-label="Conversation details"
           aria-expanded={detailsOpen}
           onClick={() => setDetailsOpen((v) => !v)}
@@ -612,8 +613,13 @@ export function Chat({
           <Info size={17} />
         </button>
         {onPictures && (
-          <button className="chatPictures" onClick={onPictures}>
-            Pictures
+          <button
+            className="chatPictures"
+            title="Pictures"
+            aria-label="Pictures"
+            onClick={onPictures}
+          >
+            <Images size={17} />
           </button>
         )}
         <details className="sessionMenu">
@@ -892,6 +898,7 @@ export function Chat({
           <button
             type="button"
             className="composerControlsToggle"
+            title="Conversation controls"
             aria-label="Conversation controls"
             aria-expanded={controlsOpen}
             aria-controls={'controls-' + id}

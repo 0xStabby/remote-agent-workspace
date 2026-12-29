@@ -63,6 +63,7 @@ test('custom selects support keyboard selection, cancellation, typeahead and for
 }) => {
   const sends = await fixture(page);
   await page.goto('/hosts/h/sessions/one');
+  await page.getByRole('button', { name: 'Conversation controls', exact: true }).click();
   const model = page.getByRole('combobox', { name: 'Model', exact: true });
   await expect(model).toHaveAttribute('data-value', 'model-0');
   await model.focus();
@@ -114,8 +115,7 @@ for (const mobile of [false, true])
       if (mobile) await page.setViewportSize({ width: 390, height: 650 });
       await fixture(page);
       await page.goto('/hosts/h/sessions/one');
-      if (mobile)
-        await page.getByRole('button', { name: 'Conversation controls', exact: true }).click();
+      await page.getByRole('button', { name: 'Conversation controls', exact: true }).click();
       const model = page.getByRole('combobox', { name: 'Model', exact: true });
       await expect(model).toHaveAttribute('data-value', 'model-0');
       await model.click();
@@ -142,6 +142,7 @@ for (const mobile of [false, true])
 test('dropdowns render and select in a detached conversation window', async ({ page }) => {
   await fixture(page);
   await page.goto('/hosts/h/sessions/one');
+  await page.getByRole('button', { name: 'Conversation controls', exact: true }).click();
   await expect(page.getByRole('combobox', { name: 'Model', exact: true })).toHaveAttribute(
     'data-value',
     'model-0',
@@ -211,6 +212,7 @@ test('Codex prompts require confirmation, snooze releases and try discovered mod
   await page.getByRole('button', { name: 'Later', exact: true }).click();
   await expect(update).toHaveCount(0);
   added = true;
+  await page.getByRole('button', { name: 'Conversation controls', exact: true }).click();
   await page.getByRole('button', { name: 'Refresh models' }).click();
   await page.getByRole('button', { name: 'Try model' }).click();
   await expect(page.getByRole('combobox', { name: 'Model', exact: true })).toHaveAttribute(
@@ -219,6 +221,7 @@ test('Codex prompts require confirmation, snooze releases and try discovered mod
   );
   expect(defaults).toBe(0);
   await page.reload();
+  await page.getByRole('button', { name: 'Conversation controls', exact: true }).click();
   await expect(page.getByRole('button', { name: 'Refresh models' })).toBeVisible();
   await expect(page.locator('.agentNotice')).toHaveCount(0);
 });
