@@ -1,0 +1,33 @@
+.agentNotice {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px 8px;
+  padding: 6px 8px;
+  margin-bottom: 6px;
+  background: #142c30;
+  border: 1px solid #2a514c;
+  border-radius: 7px;
+  color: #dbecea;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.agentNotice span:first-child {
+  margin-right: auto;
+}
+.agentNotice strong {
+  color: #83e1c6;
+}
+.agentNotice button,
+.composer .agentNotice button {
+  min-height: 30px;
+  padding: 4px 8px;
+  font-size: 12px;
+}
+.agentNotice button:first-of-type {
+  background: #80dfc5;
+  color: #10231e;
+}
+.machines .agentNotice {
+  margin: 5px 0 0;
+}

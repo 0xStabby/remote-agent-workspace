@@ -1,0 +1,21 @@
+{
+  "name": "@0xstabby/ai-chat-react",
+  "version": "0.1.1",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./index.tsx",
+    "./panel": "./panel.tsx",
+    "./panel.css": "./panel.css",
+    "./codex": "./codex.mjs"
+  },
+  "peerDependencies": {
+    "react": ">=19",
+    "react-dom": ">=19",
+    "lucide-react": ">=0.468"
+  },
+  "dependencies": {
+    "react-markdown": "^10.1.0",
+    "remark-gfm": "4.0.1"
+  }
+}

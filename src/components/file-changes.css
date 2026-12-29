@@ -1,0 +1,180 @@
+.fileChanges {
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  overflow: hidden;
+  min-width: 0;
+  margin: 8px 0;
+  color: #dce4ee;
+  font-size: 12px;
+}
+.diffHeading,
+.diffToolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  background: #19212b;
+}
+.diffStatus,
+.diffKind {
+  font-size: 10px;
+  color: var(--muted);
+}
+.diffStatus.failed,
+.diffStatus.declined {
+  color: #ffabb4;
+}
+.diffFile {
+  border-top: 1px solid var(--line);
+  min-width: 0;
+}
+.diffFileHeader {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  text-align: left;
+  border: 0;
+  border-radius: 0;
+  padding: 12px;
+  background: #141b23;
+  font-size: 12px;
+}
+.diffPath {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+.diffCounts {
+  display: inline-flex;
+  gap: 8px;
+  white-space: nowrap;
+  font:
+    11px ui-monospace,
+    SFMono-Regular,
+    Consolas,
+    monospace;
+}
+.diffAdded {
+  color: #89e5ae;
+}
+.diffRemoved {
+  color: #ffabb4;
+}
+.diffToolbar {
+  padding: 5px 12px;
+  font-size: 10px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+}
+.diffToolbar button {
+  font-size: 11px;
+  padding: 6px 9px;
+}
+.diffToolbar button[aria-pressed='true'] {
+  color: var(--accent);
+  border-color: #436e62;
+}
+.diffViewport {
+  max-height: 480px;
+  overflow: auto;
+  background: #10151c;
+  overscroll-behavior: contain;
+}
+.diffLines {
+  width: max-content;
+  min-width: 100%;
+}
+.diffWrap .diffLines {
+  width: 100%;
+}
+.diffLine {
+  display: flex;
+  font:
+    11px/1.75 ui-monospace,
+    SFMono-Regular,
+    Consolas,
+    monospace;
+  min-height: 20px;
+}
+.diffLine code {
+  display: block;
+  flex: 1;
+  min-width: 0;
+  white-space: pre;
+  padding: 0 10px 0 0;
+  font: inherit;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  color: inherit;
+}
+.diffWrap .diffLine code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  tab-size: 4;
+}
+.diffNumber {
+  flex: 0 0 4.5ch;
+  text-align: right;
+  padding-right: 7px;
+  color: #8b98aa;
+  user-select: none;
+  border-right: 1px solid #ffffff09;
+}
+.diffSign {
+  flex: 0 0 2.5ch;
+  text-align: center;
+  user-select: none;
+}
+.diffLine.added {
+  background: #173528;
+  color: #b0edc4;
+}
+.diffLine.removed {
+  background: #3b2028;
+  color: #ffc1c8;
+}
+.diffLine.meta {
+  background: #1b2938;
+  color: #a4c8eb;
+}
+.diffLine.meta code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.diffEmpty {
+  padding: 12px;
+  color: var(--muted);
+}
+.diffMore {
+  width: 100%;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  font-size: 11px;
+  padding: 12px;
+}
+@media (max-width: 600px) {
+  .diffFileHeader {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .diffPath {
+    flex-basis: calc(100% - 24px);
+  }
+  .diffKind {
+    margin-left: 18px;
+  }
+  .diffCounts {
+    margin-left: auto;
+  }
+  .diffNumber {
+    flex-basis: 4ch;
+  }
+  .diffViewport {
+    max-height: 360px;
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "origin": "http://127.0.0.1:4310",
+  "bind": "127.0.0.1",
+  "port": 4310,
+  "dataDir": ".data",
+  "hosts": [],
+  "projects": [],
+  "defaultPermission": "workspace",
+  "capacityRecovery": false,
+  "plugins": []
+}

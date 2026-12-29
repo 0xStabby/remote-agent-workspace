@@ -1,0 +1,26 @@
+{
+  "id": "/",
+  "name": "Remote Agent Workspace",
+  "short_name": "RAW",
+  "description": "Manage coding agents across your machines from one self-hosted workspace. Follow sessions, edit files and preview projects from your desktop or phone.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#08191c",
+  "theme_color": "#08191c",
+  "icons": [
+    {
+      "src": "/app-icon-192.png?v=active-pane",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/app-icon-512.png?v=active-pane",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "orientation": "portrait-primary"
+}

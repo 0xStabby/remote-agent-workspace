@@ -1,0 +1,372 @@
+.projectNavRow {
+  display: flex;
+  align-items: center;
+  border-radius: 7px;
+  min-width: 0;
+  margin: 2px 0;
+}
+.projectNavRow:hover {
+  background: #202833;
+}
+.projectNavRow button {
+  padding: 7px 4px;
+  border: 0;
+  background: none;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+}
+.projectLink {
+  min-width: 0;
+  flex: 1;
+  padding: 9px 3px;
+  color: #dce4ee;
+  font-size: 12px;
+}
+.projectLink:hover {
+  text-decoration: none;
+}
+.projectLink > span {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.projectLink small {
+  font-size: 9px;
+  margin-top: 3px;
+}
+.projectRecent {
+  margin: 0 4px 9px 21px;
+  padding-left: 9px;
+  border-left: 1px solid var(--line);
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+.projectRecent > a {
+  display: block;
+  padding: 6px 3px;
+  font-size: 11px;
+  color: #a6b5c8;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.projectRecent .allProjectSessions {
+  color: var(--accent);
+  font-size: 10px;
+}
+.projectRecent > small {
+  padding: 7px 3px;
+  line-height: 1.5;
+}
+.mobileProjects {
+  display: none;
+}
+.projectBoardPath {
+  overflow-wrap: anywhere;
+}
+.projectPageActions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.projectSessionList {
+  display: grid;
+  gap: 10px;
+}
+.projectSessionRow {
+  display: block;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  border-radius: 9px;
+  padding: 17px;
+  color: inherit;
+}
+.projectSessionRow:hover {
+  border-color: #526575;
+  text-decoration: none;
+}
+.projectSessionRow h2 {
+  margin-bottom: 7px;
+}
+.projectSessionRow p {
+  color: var(--muted);
+  font-size: 12px;
+  margin-bottom: 9px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.projectSessionRow small {
+  display: flex;
+  gap: 12px;
+}
+.projectBoard .toolbar {
+  margin: 20px 0;
+}
+.projectBoard .boardTitle {
+  gap: 20px;
+  align-items: flex-start;
+}
+.projectBoard .boardTitle > div:first-child {
+  min-width: 0;
+}
+.projectBoard h1 {
+  overflow-wrap: anywhere;
+}
+.projectBoard .error {
+  margin-bottom: 15px;
+}
+@media (max-width: 700px) {
+  .mobileProjects {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+    font-size: 11px;
+    padding: 8px;
+  }
+  .projectNavPanel {
+    display: none;
+  }
+  .projectNavPanel.mobileOpen {
+    display: block;
+    position: fixed;
+    z-index: 15;
+    top: 60px;
+    left: 10px;
+    right: 10px;
+    bottom: 15px;
+    overflow: auto;
+    background: #151a21;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 14px;
+    box-shadow: 0 12px 40px #000b;
+  }
+  .projectNavPanel .sidebarHeading {
+    display: flex;
+    margin-top: 4px;
+  }
+  .projectNavRow button {
+    padding: 12px 8px;
+  }
+  .projectLink {
+    padding: 12px 3px;
+  }
+  .projectBoard .boardTitle {
+    flex-direction: column;
+  }
+  .projectBoard .boardTitle h1 {
+    font-size: 27px;
+  }
+}
+.navigationFilters {
+  display: grid;
+  gap: 6px;
+  margin: 8px 0 15px;
+}
+.navigationFilters select {
+  width: 100%;
+  font-size: 11px;
+  padding: 7px;
+  background: transparent;
+}
+.projectOptions,
+.chatMenuButton {
+  opacity: 0;
+}
+.projectNavRow:hover .projectOptions,
+.projectNavRow:focus-within .projectOptions,
+.conversationNavRow:hover .chatMenuButton,
+.conversationNavRow:focus-within .chatMenuButton {
+  opacity: 1;
+}
+.projectLink > span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.projectLink small {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.projectLink .dot {
+  width: 5px;
+  height: 5px;
+  margin: 0;
+}
+.conversationNavRow {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  border-radius: 6px;
+  font-size: 11px;
+}
+.conversationNavRow:hover {
+  background: #202833;
+}
+.conversationNavRow.chosen {
+  background: #203631;
+}
+.conversationNavRow > a {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 4px;
+  min-width: 0;
+  flex: 1;
+  color: #bcc8d7;
+}
+.conversationNavRow > a:hover {
+  text-decoration: none;
+}
+.conversationNavRow > a > span:nth-child(2) {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+}
+.conversationNavRow > button {
+  padding: 6px 3px;
+  background: none;
+  border: 0;
+  display: grid;
+  place-items: center;
+}
+.chatState {
+  width: 6px;
+  height: 6px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: transparent;
+}
+.chatState.unread {
+  background: #7de2c3;
+}
+.chatState.running {
+  background: #84b8ff;
+  box-shadow: 0 0 0 3px #84b8ff19;
+}
+.chatState.attention {
+  background: #ffbc75;
+  box-shadow: 0 0 0 3px #ffbc7520;
+}
+.pinnedChats {
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 8px;
+}
+.hiddenProjects {
+  margin: 16px 0;
+  font-size: 11px;
+  color: var(--muted);
+}
+.hiddenProjects button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  margin-top: 5px;
+  font-size: 11px;
+}
+.conversationSearch {
+  width: min(640px, 100%);
+}
+.conversationSearch > input {
+  width: 100%;
+}
+.conversationSearch h2 {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.archiveToggle {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  font-size: 12px;
+}
+.conversationSearchResults {
+  display: grid;
+  gap: 8px;
+}
+.conversationSearchResults > div > small {
+  padding: 0 4px 6px;
+  overflow-wrap: anywhere;
+}
+.conversationSearch .conversationNavRow {
+  font-size: 13px;
+}
+.archivedChat {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  padding: 10px 0;
+}
+.archivedChat > div {
+  min-width: 0;
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+.archivedChat small {
+  margin-top: 5px;
+}
+.projectNavigation .sidebarHeading {
+  margin-top: 16px;
+}
+.projectNavigation .modalBackdrop {
+  letter-spacing: normal;
+  text-transform: none;
+}
+.projectNavigation .modal h2 {
+  overflow-wrap: anywhere;
+}
+@media (hover: none) {
+  .projectOptions,
+  .chatMenuButton {
+    opacity: 1;
+  }
+}
+@media (max-width: 700px) {
+  .projectNavPanel .sidebarHeading {
+    display: flex;
+  }
+  .projectOptions,
+  .chatMenuButton {
+    opacity: 1;
+  }
+  .conversationNavRow > a {
+    padding: 12px 4px;
+  }
+  .projectNavPanel.mobileOpen {
+    top: 65px;
+  }
+  .projectNavPanel .modalBackdrop {
+    z-index: 30;
+  }
+}
+
+.projectLink .projectActivity {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 7px;
+  white-space: normal;
+  margin-top: 5px;
+  font-size: 10px;
+  line-height: 1.5;
+}
+.projectActivity:empty {
+  display: none;
+}
+.projectActivity .attention {
+  color: #ffbc75;
+}
+.projectActivity .unreadCount {
+  color: var(--accent);
+}
+.projectActivity .running {
+  color: #84b8ff;
+}

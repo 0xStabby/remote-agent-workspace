@@ -1,0 +1,11 @@
+{
+  "id": "dev",
+  "harness": "codex",
+  "name": "Development",
+  "target": "dev@dev.example.org",
+  "codex": "/home/dev/.local/bin/codex",
+  "socket": "/home/dev/.codex/app-server-control/app-server-control.sock",
+  "identity": "/home/operator/.ssh/workspace",
+  "knownHosts": "/home/operator/.ssh/known_hosts",
+  "roots": ["/home/dev/projects"]
+}

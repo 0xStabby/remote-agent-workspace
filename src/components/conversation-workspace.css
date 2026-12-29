@@ -1,0 +1,639 @@
+.conversationWorkspace {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+}
+.conversationWorkspace .flexlayout__layout {
+  --color-text: #dce4ee;
+  --color-background: #12171e;
+  --color-base: #12171e;
+  --color-1: #151a21;
+  --color-2: #1a242d;
+  --color-3: #29313c;
+  --color-4: #263940;
+  --color-5: #7de2c3;
+  --color-6: #29313c;
+  --font-size: 12px;
+  --font-family: inherit;
+  --color-tab-unselected: #8b98aa;
+  --color-icon: #8b98aa;
+  --color-tabset-background-maximized: #1a242d;
+}
+.conversationLayout {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+}
+.conversationPane {
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  min-width: 0;
+}
+.conversationPane > .chat {
+  height: 100%;
+  overflow: hidden;
+}
+.conversationWorkspace .flexlayout__tab {
+  background: #12171e;
+  overflow: hidden;
+}
+.conversationWorkspace .flexlayout__tabset-selected {
+  background: #1a242d;
+}
+.conversationWorkspace .flexlayout__tab_button {
+  border-radius: 0;
+  padding: 0 5px;
+  min-height: 35px;
+}
+.conversationWorkspace .flexlayout__tab_button--selected {
+  border-bottom: 2px solid var(--accent);
+}
+.conversationWorkspace .flexlayout__tab_button_content {
+  min-width: 0;
+}
+.conversationTabLink {
+  display: block;
+  max-width: 220px;
+  padding: 8px 5px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: inherit;
+  text-decoration: none;
+}
+.conversationTabLink:hover {
+  text-decoration: none;
+  color: var(--accent);
+}
+.conversationClose {
+  display: grid;
+  place-items: center;
+  padding: 4px;
+  background: none;
+  border: 0;
+  border-radius: 4px;
+}
+.conversationWorkspace .flexlayout__splitter:hover,
+.conversationWorkspace .flexlayout__splitter_drag {
+  background: #7de2c366;
+}
+.conversationPicker {
+  margin: 6px 10px;
+  max-width: calc(100% - 20px);
+  font-size: 12px;
+  padding: 7px;
+}
+.workspaces[hidden] {
+  display: none;
+}
+@media (max-width: 700px) {
+  .workspaces.withTools > .conversationWorkspace {
+    display: none;
+  }
+  .conversationTabLink {
+    max-width: 170px;
+  }
+  .conversationPane .composer {
+    margin: 8px;
+  }
+  .conversationPane .chatHeader {
+    padding: 10px;
+  }
+}
+.conversationSurface {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+}
+.conversationSurface[hidden] {
+  display: none;
+}
+@media (max-width: 700px) {
+  .workspaces.withTools > .conversationSurface {
+    display: none;
+  }
+}
+/* FlexLayout measures these offscreen; keep duplicate links out of keyboard/AT navigation. */
+.conversationWorkspace .flexlayout__layout_tab_stamps,
+.conversationWorkspace .flexlayout__border_sizer {
+  visibility: hidden;
+}
+.conversationDirectory {
+  margin-top: 8px;
+  min-width: 0;
+}
+.conversationDirectory > span {
+  display: block;
+  color: var(--muted);
+  font-size: 10px;
+  margin-bottom: 4px;
+}
+.chatHeader .conversationDirectory code {
+  display: block;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  font-size: 12px;
+  user-select: text;
+  max-width: none;
+}
+.chatHeader > div {
+  min-width: 0;
+  flex: 1;
+}
+.sessionMenu {
+  flex-shrink: 0;
+}
+
+.transcriptBody {
+  display: flow-root;
+}
+.workspacePopout {
+  position: absolute;
+  inset: 0;
+}
+.popoutWindows {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--line);
+  font-size: 11px;
+  color: var(--muted);
+}
+.popoutWindows button {
+  font-size: 11px;
+  padding: 5px 8px;
+}
+.replyActivity {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0 16px 10px;
+  padding: 11px 13px;
+  border: 1px solid #314840;
+  border-radius: 9px;
+  background: #17241f;
+  flex-shrink: 0;
+  font-size: 12px;
+  min-width: 0;
+}
+.activitySpinner {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  margin-top: 1px;
+  border: 2px solid #7de2c333;
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: activitySpin 1s linear infinite;
+}
+.activityWaiting {
+  width: 16px;
+  flex-shrink: 0;
+  text-align: center;
+  color: #eac484;
+  font-weight: bold;
+}
+.needsInput {
+  background: #27231d;
+  border-color: #776039;
+}
+.activityCopy {
+  min-width: 0;
+  flex: 1;
+}
+.activityHeading {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-weight: 600;
+}
+.activityElapsed {
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  font-weight: 400;
+  white-space: nowrap;
+}
+.activityDetail {
+  margin: 5px 0 0;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  color: #bbc8c2;
+}
+.activityFreshness {
+  margin: 5px 0 0;
+  font-size: 10px;
+  color: var(--muted);
+}
+@keyframes activitySpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .activitySpinner {
+    animation: none;
+    border-color: var(--accent);
+  }
+}
+@media (max-width: 700px) {
+  .replyActivity {
+    margin: 0 9px 8px;
+    padding: 9px 10px;
+  }
+}
+.turnOutcome {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 10px 0 18px;
+  margin: 0 0 18px;
+  border-bottom: 1px solid var(--line);
+  font-size: 12px;
+  color: var(--muted);
+}
+.turnOutcome.completed > svg,
+.turnOutcome.completed > strong {
+  color: var(--accent);
+}
+.turnOutcome.failed > svg,
+.turnOutcome.failed > strong {
+  color: #f49d91;
+}
+.turnOutcome.interrupted > svg,
+.turnOutcome.interrupted > strong {
+  color: #eac484;
+}
+.turnOutcome > span {
+  font-size: 11px;
+}
+@media (max-width: 700px) {
+  .replyActivity {
+    padding: 8px 10px;
+    font-size: 11px;
+    gap: 8px;
+  }
+  .activityDetail {
+    -webkit-line-clamp: 1;
+    line-height: 1.3;
+    margin-top: 3px;
+  }
+  .activityFreshness {
+    font-size: 9px;
+    margin-top: 3px;
+  }
+}
+/* Preserve transcript space when a mobile keyboard or short window reduces height. */
+@media (max-width: 700px) and (max-height: 700px) {
+  .conversationPane .composer {
+    padding: 6px;
+    margin: 4px 8px;
+  }
+  .composer textarea {
+    min-height: 40px;
+    height: 40px;
+  }
+  .conversationPane .chatHeader {
+    padding: 6px 10px;
+  }
+  .chatHeader h2 {
+    margin: 3px 0;
+  }
+  .conversationDirectory {
+    margin-top: 4px;
+  }
+  .conversationDirectory > span {
+    display: inline;
+    margin-right: 6px;
+  }
+  .chatHeader .conversationDirectory code {
+    display: inline;
+    font-size: 11px;
+  }
+  .replyActivity {
+    padding: 6px 10px;
+    margin-bottom: 4px;
+  }
+  .composerFooter {
+    gap: 4px;
+  }
+  .composerFooter button {
+    padding: 6px 8px;
+  }
+  .composer > small {
+    font-size: 9px;
+  }
+}
+@media (max-height: 700px) {
+  .conversationPane .composer textarea {
+    min-height: 40px;
+    height: 40px;
+  }
+  .conversationPane .chatHeader {
+    padding: 6px 10px;
+  }
+  .conversationPane .composer {
+    margin: 4px 8px;
+    padding: 6px;
+  }
+}
+
+.toolWidget {
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+}
+.toolWidget > .projectTools {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  overflow: auto;
+}
+.toolWidget .terminal {
+  min-height: 0;
+}
+.toolWidget .toolbar {
+  flex-wrap: wrap;
+}
+.toolWidget .toolbar select {
+  max-width: 100%;
+}
+.widgetChoices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.widgetChoices button {
+  text-align: left;
+}
+.widgetChoices small {
+  margin-top: 6px;
+}
+
+.toolTabName {
+  display: block;
+  padding: 8px 10px;
+  min-width: 45px;
+}
+
+.conversationTools {
+  height: 100%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+.conversationToolsLayout {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+}
+.conversationToolChat {
+  height: 100%;
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+}
+.conversationToolChat > .chat {
+  height: 100%;
+  overflow: hidden;
+}
+.conversationPane > .conversationTools {
+  flex: 1;
+}
+
+.panelSlot,
+.stablePanel {
+  display: flex;
+  flex: 1;
+  height: 100%;
+  width: 100%;
+  min-height: 0;
+  min-width: 0;
+}
+.stablePanel > .chat {
+  height: 100%;
+  overflow: hidden;
+}
+.stablePanel > .projectTools {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  min-width: 0;
+  overflow: auto;
+  border: 0;
+}
+.conversationTools {
+  position: relative;
+}
+.groupDropHint {
+  position: absolute;
+  inset: 5px;
+  z-index: 15;
+  pointer-events: none;
+  border: 2px solid var(--accent);
+  border-radius: 6px;
+  background: #244c43cc;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  color: #d9fff3;
+}
+.groupDropHint.left {
+  right: 55%;
+}
+.groupDropHint.right {
+  left: 55%;
+}
+.groupDropHint.top {
+  bottom: 55%;
+}
+.groupDropHint.bottom {
+  top: 55%;
+}
+.groupHelp {
+  margin-top: 18px;
+}
+.conversationTools .toolTabName {
+  max-width: 230px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mobileConversationTabs {
+  display: flex;
+  min-width: 0;
+  flex-shrink: 0;
+  background: #1a242d;
+  border-bottom: 1px solid var(--line);
+}
+.mobileConversationTabScroll {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.mobileConversationTab {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  border-bottom: 2px solid transparent;
+  min-height: 36px;
+}
+.mobileConversationTab.selected {
+  background: #263940;
+  border-bottom-color: var(--accent);
+}
+.mobileConversationTab .conversationTabLink {
+  max-width: 190px;
+  font-size: 12px;
+  padding: 9px 7px;
+}
+.mobileConversationTab .toolTabName {
+  border: 0;
+  background: none;
+  border-radius: 0;
+  font-size: 12px;
+}
+.mobileConversationTabs > .conversationClose {
+  flex-shrink: 0;
+  padding: 8px;
+}
+
+.conversationTabMenu {
+  position: fixed;
+  z-index: 10000;
+  width: 280px;
+  max-width: calc(100vw - 16px);
+  max-height: calc(100dvh - 16px);
+  overflow: auto;
+  padding: 6px;
+  background: #1a242d;
+  border: 1px solid #3a4856;
+  border-radius: 9px;
+  box-shadow: 0 8px 28px #0008;
+  font-size: 12px;
+}
+.conversationTabMenu header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 7px;
+}
+.conversationTabMenu h2 {
+  font-size: 12px;
+  margin: 0;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.conversationTabMenu header button {
+  font-size: 11px;
+  padding: 3px 6px;
+}
+.conversationTabMenu > button {
+  display: block;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  padding: 9px;
+  border-radius: 5px;
+  white-space: normal;
+}
+.conversationTabMenu > button:hover,
+.conversationTabMenu > button:focus-visible {
+  background: #2c4146;
+  color: var(--accent);
+}
+.conversationTabMenu p {
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--muted);
+  padding: 0 8px;
+}
+.conversationTabMenu form {
+  padding: 8px;
+}
+.conversationTabMenu input {
+  width: 100%;
+  min-width: 0;
+}
+.workspaceDropTarget {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+  background-color: #7de2c31a !important;
+}
+.nestedTabName.workspaceDropTarget {
+  border-radius: 3px;
+  color: var(--accent);
+}
+
+.tabActivity {
+  display: inline-flex;
+  width: 10px;
+  height: 10px;
+  flex-shrink: 0;
+  vertical-align: middle;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: #75818b;
+  align-items: center;
+  justify-content: center;
+  font-size: 9px;
+  font-weight: 800;
+  line-height: 1;
+  box-sizing: border-box;
+}
+.tabActivity.running {
+  background: transparent;
+  border: 2px solid #7de2c350;
+  border-top-color: #7de2c3;
+  border-right-color: #7de2c3;
+  animation: tabActivitySpin 1s linear infinite;
+}
+.tabActivity.needs-attention {
+  width: 12px;
+  height: 12px;
+  background: #eac484;
+  color: #1a242d;
+}
+.tabActivity.offline,
+.tabActivity.reconnecting {
+  background: transparent;
+  border: 1px solid #9ca7b0;
+  color: #c3ccd4;
+}
+@keyframes tabActivitySpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tabActivity.running {
+    animation: none;
+    border-color: #7de2c3;
+    border-bottom-color: transparent;
+  }
+}

@@ -1,0 +1,21 @@
+#!/bin/sh
+# RAW staged checks
+set -eu
+root=$(git rev-parse --show-toplevel)
+cd "$root"
+if ! command -v node >/dev/null 2>&1; then
+  PATH="$(git config --local --get raw.nodeBin):$PATH"
+  export PATH
+fi
+if [ ! -x node_modules/.bin/prettier ] || [ ! -x node_modules/.bin/eslint ]; then
+  echo 'Install development dependencies with pnpm install before committing.' >&2
+  exit 1
+fi
+# Check the actual index, even when the same file also has unstaged changes.
+snapshot=$(mktemp -d "$root/.raw-check-XXXXXXXX")
+trap 'rm -rf -- "$snapshot"' EXIT
+trap 'exit 1' HUP INT TERM
+git checkout-index --all --prefix="$snapshot/"
+cd "$snapshot"
+"$root/node_modules/.bin/prettier" --check .
+"$root/node_modules/.bin/eslint" . --max-warnings=0

@@ -1,0 +1,89 @@
+.turnWork {
+  margin: 14px 0 20px;
+  min-width: 0;
+}
+.turnWork > summary {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 42px;
+  cursor: pointer;
+  list-style: none;
+  color: var(--muted);
+  font-size: 15px;
+  border-bottom: 1px solid var(--line);
+  padding: 7px 0 12px;
+}
+.turnWork > summary::-webkit-details-marker {
+  display: none;
+}
+.turnWork > summary svg {
+  flex: none;
+}
+.turnWork[open] > summary svg {
+  transform: rotate(90deg);
+}
+.turnWork > summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.turnWorkContents {
+  padding-top: 16px;
+}
+.transcriptBody .transcriptActivity {
+  border: 0;
+  border-radius: 0;
+  margin: 0 0 18px;
+}
+.transcriptBody .transcriptActivity > summary {
+  padding: 8px 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  list-style: none;
+}
+.transcriptActivity > summary::-webkit-details-marker {
+  display: none;
+}
+.transcriptActivity > summary svg {
+  flex: none;
+}
+.transcriptActivity[open] > summary .toolChevron {
+  transform: rotate(90deg);
+}
+.transcriptBody .transcriptActivityContents {
+  border: 0;
+  padding: 8px 0 0 12px;
+}
+.transcriptActivityContents .message {
+  margin-bottom: 10px;
+  padding: 0;
+  background: none;
+  border: 0;
+}
+.transcriptActivityContents .messageRole {
+  display: none;
+}
+.transcriptActivityContents summary {
+  overflow-wrap: anywhere;
+}
+.transcriptActivityContents .toolStepLabel {
+  display: inline;
+  white-space: normal;
+  word-break: break-word;
+}
+.transcriptActivityContents .toolStepTiming {
+  display: block;
+  margin: 8px 0;
+}
+.transcriptActivityContents pre {
+  max-height: 400px;
+  overflow: auto;
+}
+/* The disclosure header already separates this turn from the conversation. */
+.turnWorkContents .turnStart {
+  border-top: 0;
+  margin-top: 0;
+  padding-top: 0;
+}

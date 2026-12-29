@@ -1,0 +1,70 @@
+.conversationGoal {
+  flex-shrink: 0;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 6px 16px;
+  gap: 8px;
+  min-width: 0;
+}
+.goalPill {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  border-radius: 24px;
+  padding: 8px 14px;
+  font-size: 13px;
+  max-width: 100%;
+  flex-wrap: wrap;
+}
+.goalPill.active {
+  color: var(--text);
+  border-color: var(--accent);
+}
+.goalPill > span:last-of-type {
+  opacity: 0.65;
+  font-variant-numeric: tabular-nums;
+}
+.goalCard {
+  position: absolute;
+  bottom: 100%;
+  z-index: 20;
+  width: min(540px, calc(100% - 24px));
+  max-height: 45vh;
+  overflow: auto;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--panel, #202124);
+  box-shadow: 0 12px 40px #0006;
+}
+.goalCard p {
+  margin: 0 0 12px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.goalCard small {
+  color: var(--muted);
+  font-size: 12px;
+}
+.goalActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 12px;
+}
+.goalActions button {
+  min-height: 40px;
+  min-width: 40px;
+}
+.goalCard textarea {
+  display: block;
+  width: 100%;
+  min-height: 140px;
+  margin-top: 8px;
+  resize: vertical;
+}

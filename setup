@@ -1,0 +1,47 @@
+#!/usr/bin/env bash
+# Start a workspace from a checkout or extracted source archive.
+set -euo pipefail
+cd "$(dirname "$0")"
+umask 077
+
+if [[ ${1:-} == --help ]]; then
+  cat <<'HELP'
+bash setup                               Choose access on first run, or reuse existing settings
+bash setup --local                       This computer only
+bash setup --private                     Tailscale Serve or Headscale with Caddy
+bash setup --domain NAME [PRIVATE_IPV4]  Existing HTTPS proxy, or run Caddy on the specified IP
+bash setup --configure [OPTION]          Change access without resetting workspace data
+HELP
+  exit 0
+fi
+
+if ! command -v node >/dev/null || ! node -e 'process.exit(Number(process.versions.node.split(".")[0]) >= 24 ? 0 : 1)'; then
+  echo "Install Node.js 24 or newer and run bash setup again." >&2
+  exit 1
+fi
+manager=$(node -p 'require("./package.json").packageManager')
+if command -v corepack >/dev/null; then
+  export COREPACK_ENABLE_DOWNLOAD_PROMPT=0
+  runner=(corepack pnpm)
+elif command -v pnpm >/dev/null && [[ $(pnpm --version) == "${manager#pnpm@}" ]]; then
+  runner=(pnpm)
+elif command -v npm >/dev/null; then
+  runner=(npm exec --yes --package="$manager" -- pnpm)
+else
+  echo "Install Corepack, npm or $manager and run bash setup again." >&2
+  exit 1
+fi
+
+echo "Installing locked dependencies and building Remote Agent Workspace…"
+"${runner[@]}" install --frozen-lockfile
+"${runner[@]}" exec tsx scripts/configure.ts "$@"
+"${runner[@]}" build
+node --input-type=module <<'JS'
+import {loadConfig} from './dist/server/config.js';
+import {join} from 'node:path';
+const config=loadConfig();
+console.log('\nOpen %s once the server and any proxy are ready.',config.origin);
+console.log('For first sign-in, read the setup token privately in a second terminal from %s',join(config.dataDir,'setup-token'));
+console.log('Keep this terminal open. Press Ctrl+C to stop.\n');
+JS
+exec node dist/server/main.js

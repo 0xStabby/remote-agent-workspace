@@ -1,0 +1,51 @@
+import { test, expect } from '@playwright/test';
+import { workspaceMock } from './workspace-mock';
+test('legacy report links resolve to their host and relative reports open in the viewer', async ({
+  page,
+}) => {
+  await page.routeWebSocket('**/api/events', () => {});
+  await page.route('**/api/**', async (route) => {
+    if (await workspaceMock(route)) return;
+    const u = new URL(route.request().url());
+    let r: any = {};
+    if (u.pathname === '/api/auth/status') r = { authenticated: true };
+    if (u.pathname === '/api/state') r = { hosts: [], projects: [], requests: [], preferences: {} };
+    if (u.pathname === '/api/artifacts/resolve')
+      r = { hosts: [{ id: 'app-dev', project: 'Game' }] };
+    if (u.pathname === '/api/artifacts/read')
+      r = {
+        path: u.searchParams.get('path'),
+        type: 'text/markdown',
+        data: Buffer.from(
+          u.searchParams.get('path')?.endsWith('MORNING_REVIEW.md')
+            ? '# Morning review\n' +
+                'Review details.\n\n'.repeat(60) +
+                '[Building plan](docs/buildings.md)'
+            : '# Building plan\nSix proposals.',
+        ).toString('base64'),
+      };
+    await route.fulfill({ json: r });
+  });
+  await page.goto('/home/dev/Game/MORNING_REVIEW.md');
+  await expect(page.getByRole('heading', { name: 'Morning review' })).toBeVisible();
+  const buildingPlan = page.getByRole('link', { name: 'Building plan' });
+  await buildingPlan.click();
+  await expect(page.getByRole('heading', { name: 'Building plan' })).toBeVisible();
+  await expect(page).toHaveURL(/path=%2Fhome%2Fdev%2FGame%2Fdocs%2Fbuildings.md/);
+  await page.getByRole('button', { name: 'Back to previous report' }).click();
+  await expect(page.getByRole('heading', { name: 'Morning review' })).toBeAttached();
+  await expect(page).toHaveURL(/path=%2Fhome%2Fdev%2FGame%2FMORNING_REVIEW.md/);
+  await expect(buildingPlan).toBeInViewport({ ratio: 1 });
+  expect(await page.locator('.artifactViewer').evaluate((el) => el.scrollTop)).toBeGreaterThan(500);
+  await buildingPlan.click();
+  await expect(page.getByRole('heading', { name: 'Building plan' })).toBeVisible();
+  await page.goBack();
+  await expect(page.getByRole('heading', { name: 'Morning review' })).toBeAttached();
+  await expect(page).toHaveURL(/path=%2Fhome%2Fdev%2FGame%2FMORNING_REVIEW.md/);
+  await expect(buildingPlan).toBeInViewport({ ratio: 1 });
+  expect(await page.locator('.artifactViewer').evaluate((el) => el.scrollTop)).toBeGreaterThan(500);
+  await page.goForward();
+  await expect(page.getByRole('heading', { name: 'Building plan' })).toBeVisible();
+  await page.setViewportSize({ width: 390, height: 844 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});

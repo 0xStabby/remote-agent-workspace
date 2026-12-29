@@ -1,0 +1,299 @@
+.artifactViewer {
+  height: 100dvh;
+  overflow: auto;
+  background: var(--bg);
+  padding: 18px 24px;
+}
+.artifactViewer > header {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 16px;
+  margin-bottom: 20px;
+}
+.artifactViewer > header > div {
+  flex: 1;
+  min-width: 160px;
+}
+.artifactViewer small {
+  display: block;
+  overflow-wrap: anywhere;
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 5px;
+}
+.artifactMarkdown {
+  max-width: 1100px;
+  margin: 0 auto;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+.artifactMarkdown h1,
+.artifactMarkdown h2,
+.artifactMarkdown h3 {
+  margin-top: 1.5em;
+}
+.artifactMarkdown img,
+.artifactImage {
+  max-width: 100%;
+  height: auto;
+}
+.artifactMarkdown table {
+  display: block;
+  overflow: auto;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.artifactMarkdown td,
+.artifactMarkdown th {
+  padding: 10px;
+  border: 1px solid var(--line);
+  vertical-align: top;
+  min-width: 150px;
+}
+.artifactMarkdown pre,
+.artifactText {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.6;
+}
+.artifactHtml {
+  width: 100%;
+  height: calc(100dvh - 140px);
+  min-height: 400px;
+  border: 1px solid var(--line);
+  background: white;
+}
+.artifactImage {
+  display: block;
+  margin: auto;
+}
+@media (max-width: 700px) {
+  .artifactViewer {
+    padding: 12px;
+  }
+  .artifactViewer > header {
+    gap: 10px;
+  }
+  .artifactMarkdown {
+    font-size: 14px;
+  }
+}
+
+.artifactViewer > header {
+  position: sticky;
+  top: -18px;
+  z-index: 2;
+  background: var(--bg);
+}
+.artifactViewer > header > nav {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.artifactViewer > header > nav a {
+  font-size: 13px;
+}
+@media (max-width: 700px) {
+  .artifactViewer > header {
+    top: -12px;
+  }
+}
+.documentTable {
+  max-width: 100%;
+  overflow: auto;
+  margin: 16px 0;
+}
+.documentTable table {
+  border-collapse: collapse;
+  font-size: 13px;
+  min-width: 100%;
+}
+.documentTable td,
+.documentTable th {
+  border: 1px solid var(--line);
+  padding: 9px 12px;
+  text-align: left;
+  vertical-align: top;
+  white-space: pre-wrap;
+  min-width: 110px;
+  max-width: 500px;
+  overflow-wrap: anywhere;
+}
+.documentTable th {
+  background: var(--panel);
+  font-weight: 600;
+}
+.spreadsheetPreview nav {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.spreadsheetPreview button[aria-pressed='true'] {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.pdfPreview figure {
+  max-width: 1100px;
+  margin: 20px auto;
+}
+.pdfPreview canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: white;
+}
+.pdfPreview figcaption {
+  margin-bottom: 10px;
+  color: var(--muted);
+}
+.pdfPreview details {
+  margin: 10px 0;
+  line-height: 1.6;
+}
+.archivePreview li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 8px 0;
+  flex-wrap: wrap;
+}
+.archivePreview ul,
+.directoryPreview {
+  padding-left: 20px;
+}
+.archivePreview button {
+  overflow-wrap: anywhere;
+  text-align: left;
+  max-width: 100%;
+}
+.directoryPreview li {
+  padding: 8px 0;
+  overflow-wrap: anywhere;
+}
+.artifactLargeText > .artifactText {
+  margin: 0;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 6000px;
+}
+
+.artifactViewer:has(> .archiveReader) {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.artifactViewer:has(> .archiveReader) > header {
+  margin-bottom: 0;
+  padding-bottom: 10px;
+}
+.archiveReader {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  flex: 1;
+}
+.archiveReader > nav {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+}
+.archiveReader > nav strong {
+  flex: 1;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  font-size: 14px;
+}
+.archiveReader > nav small {
+  margin: 0;
+  white-space: nowrap;
+}
+.archiveReader > nav button {
+  min-height: 36px;
+  min-width: 38px;
+}
+.archiveReader > nav button[aria-expanded='true'] {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.archivePages {
+  display: flex;
+  position: relative;
+  min-height: 0;
+  flex: 1;
+}
+.archivePages > aside {
+  flex: 0 0 min(28%, 290px);
+  min-width: 0;
+  padding: 12px 12px 12px 0;
+  border-right: 1px solid var(--line);
+  background: var(--bg);
+}
+.archivePages > aside,
+.archivePage {
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.archivePages > aside button,
+.archivePages > aside summary {
+  display: block;
+  text-align: left;
+  width: 100%;
+  padding: 9px;
+  overflow-wrap: anywhere;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font: inherit;
+  font-size: 14px;
+}
+.archivePages > aside summary {
+  display: list-item;
+  color: var(--muted);
+}
+.archivePages > aside details {
+  margin-left: 10px;
+}
+.archivePages > aside button:is(:hover, [aria-current]) {
+  background: var(--panel);
+  color: var(--accent);
+}
+.archivePage {
+  flex: 1;
+  min-width: 0;
+  padding: 6px 20px 60px;
+  overflow-anchor: none;
+}
+.archivePage .artifactMarkdown {
+  max-width: 860px;
+}
+.archivePage .missingMember {
+  color: var(--muted);
+  font-style: italic;
+}
+@media (max-width: 760px) {
+  .archivePages > aside {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    padding: 10px 0;
+  }
+  .archivePages > aside :is(button, summary) {
+    min-height: 44px;
+  }
+  .archivePage {
+    padding: 4px 2px 48px;
+  }
+  .archiveReader > nav {
+    gap: 6px;
+  }
+  .archivePage table:not(:has(th)) :is(tbody, tr, td) {
+    display: block;
+    width: 100%;
+  }
+}

@@ -1,0 +1,680 @@
+.explore {
+  padding: 26px;
+  overflow: auto;
+  min-width: 0;
+  height: 100%;
+  background: radial-gradient(ellipse at top left, #18332955, transparent 55%);
+}
+.exploreHeader {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+.exploreHeader h1 {
+  font-size: 30px;
+  margin: 4px 0 8px;
+  letter-spacing: -1px;
+}
+.exploreHeader p {
+  margin: 0;
+}
+.exploreHeader .eyebrow {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--accent);
+}
+.exploreSync {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 11px;
+  padding: 8px;
+}
+.exploreModes {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.exploreModes button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+}
+.exploreModes button[aria-pressed='true'],
+.mapToolbar button[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: #7effd115;
+  color: var(--accent);
+}
+.exploreHint {
+  font-size: 12px;
+  color: var(--muted);
+  max-width: 950px;
+  line-height: 1.6;
+}
+.exploreFilters {
+  display: flex;
+  gap: 12px;
+  align-items: end;
+  flex-wrap: wrap;
+  margin: 20px 0 10px;
+}
+.exploreFilters label {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 11px;
+  color: var(--muted);
+}
+.exploreFilters select {
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 10px;
+  max-width: 100%;
+  font: inherit;
+  font-size: 13px;
+}
+.exploreFilters .exploreSearch {
+  flex: 1 1 260px;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0 12px;
+  background: var(--panel);
+}
+.exploreSearch input {
+  border: 0;
+  background: transparent;
+  min-width: 0;
+  width: 100%;
+}
+.exploreCoverage {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 18px;
+}
+.exploreCoverage button {
+  font-size: 12px;
+}
+.exploreStatus {
+  font-size: 10px;
+  padding: 4px 7px;
+  border-radius: 5px;
+  background: #ffffff08;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.exploreStatus.state-running {
+  color: #8de5bc;
+  background: #8de5bc15;
+}
+.exploreStatus.state-needs-attention {
+  color: #f4bf75;
+  background: #f4bf7515;
+}
+.exploreStatus.state-offline,
+.exploreStatus.state-reconnecting {
+  color: #bbb0d7;
+  background: #bbb0d715;
+}
+.exploreUnread {
+  font-size: 10px;
+  color: var(--accent);
+}
+.mapToolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 12px 0;
+  color: var(--muted);
+  font-size: 11px;
+}
+.mapToolbar > span:first-child {
+  margin-right: auto;
+}
+.mapToolbar button {
+  padding: 6px 9px;
+}
+.exploreWithInspector {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 310px;
+  gap: 16px;
+  align-items: start;
+}
+.mapViewport {
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  max-height: 70vh;
+  background-color: #111820;
+  background-image: radial-gradient(#72809744 0.7px, transparent 0.7px);
+  background-size: 18px 18px;
+  min-height: 400px;
+}
+.projectMap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  padding: 24px;
+  min-width: 520px;
+  align-items: flex-start;
+}
+.projectIsland {
+  border: 1px solid #bda4ef40;
+  border-radius: 24px;
+  padding: 20px;
+  background: #a980d50a;
+  max-width: 100%;
+}
+.projectIsland h2 {
+  font-size: 14px;
+  color: #c4a5ed;
+  display: flex;
+  gap: 24px;
+  margin: 0 0 18px;
+}
+.projectIsland h2 span {
+  margin-left: auto;
+  font-size: 11px;
+}
+.island-1 {
+  border-color: #7eb4f140;
+  background: #7eb4f10a;
+}
+.island-1 h2 {
+  color: #7eb4f1;
+}
+.island-2 {
+  border-color: #f4bf7540;
+  background: #f4bf750a;
+}
+.island-2 h2 {
+  color: #f4bf75;
+}
+.island-3 {
+  border-color: #7de2c340;
+}
+.island-3 h2 {
+  color: #7de2c3;
+}
+.mapRoots {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.mapNode {
+  width: 220px;
+  background: #171e27;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  overflow: hidden;
+}
+.mapNode.selectedNode {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px #7de2c320;
+}
+.mapNodeSelect {
+  border: 0;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  width: 100%;
+  text-align: left;
+  padding: 12px;
+}
+.mapNodeSelect strong {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.mapNodeSelect small,
+.mapParent {
+  font-size: 10px;
+  color: var(--muted);
+}
+.mapNodeSelect > span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.mapNode > a {
+  display: block;
+  font-size: 11px;
+  padding: 8px 12px;
+  border-top: 1px solid var(--line);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mapNode > a svg {
+  margin-left: 6px;
+  vertical-align: middle;
+}
+.mapParent {
+  display: block;
+  padding: 0 12px 8px;
+}
+.mapChildren {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  border-left: 1px solid #91a0b5;
+  margin: 0 0 0 18px;
+  padding: 18px 0 0 18px;
+}
+.mapChildren > .mapBranch {
+  position: relative;
+}
+.mapChildren > .mapBranch:before {
+  content: '';
+  position: absolute;
+  left: -18px;
+  top: 25px;
+  width: 18px;
+  border-top: 1px solid #91a0b5;
+}
+.exploreInspector {
+  min-width: 0;
+  position: sticky;
+  top: 0;
+}
+.inspectorMeta {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.inspectorMeta code {
+  font-size: 11px;
+  overflow-wrap: anywhere;
+  color: var(--muted);
+}
+.exploreConversation {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  border-radius: 10px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.exploreConversation > header {
+  padding: 13px;
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  border-bottom: 1px solid var(--line);
+}
+.exploreConversation > header > div {
+  flex: 1;
+  min-width: 0;
+}
+.exploreConversation > header a {
+  font-size: 14px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+}
+.exploreConversation > header a svg {
+  margin-left: 5px;
+  vertical-align: middle;
+}
+.exploreConversation > header small {
+  display: block;
+  color: var(--muted);
+  font-size: 10px;
+  margin-top: 6px;
+  overflow-wrap: anywhere;
+}
+.exploreTranscript {
+  padding: 14px;
+  max-height: 350px;
+  min-height: 110px;
+  overflow: auto;
+  font-size: 12px;
+  line-height: 1.6;
+  flex: 1;
+}
+.exploreMessage {
+  margin-bottom: 16px;
+}
+.exploreMessage small {
+  color: var(--accent);
+  font-size: 10px;
+}
+.exploreMessage.user small {
+  color: #bca9dd;
+}
+.exploreMessage p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin: 5px 0;
+}
+.exploreConversationActions {
+  display: flex;
+  gap: 6px;
+  padding: 8px 12px;
+}
+.exploreConversationActions button {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10px;
+  padding: 5px 8px;
+}
+.exploreConversationActions button[aria-pressed='true'] {
+  color: var(--accent);
+}
+.exploreConversation > form {
+  display: flex;
+  gap: 7px;
+  padding: 10px;
+  border-top: 1px solid var(--line);
+}
+.exploreConversation textarea {
+  min-width: 0;
+  width: 100%;
+  font-size: 12px;
+  resize: vertical;
+  max-height: 180px;
+}
+.exploreConversation > form button {
+  align-self: end;
+}
+.exploreConversation > .error {
+  font-size: 12px;
+  padding: 12px;
+  overflow-wrap: anywhere;
+}
+.agentWall {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.wallConversation {
+  min-height: 360px;
+}
+.wallConversation .exploreTranscript {
+  max-height: 300px;
+}
+.workspaceAtlas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.atlasWorkspace {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #131b23;
+  padding: 15px;
+  min-width: 0;
+}
+.atlasWorkspace > header {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: 15px;
+}
+.atlasWorkspace h2 {
+  font-size: 17px;
+  margin: 0;
+}
+.atlasWorkspace header small {
+  color: var(--muted);
+  font-size: 11px;
+}
+.atlasLayout {
+  min-width: 0;
+}
+.atlasSplit {
+  display: flex;
+  gap: 8px;
+  min-width: 0;
+  flex: 1;
+}
+.atlasSplit.vertical {
+  flex-direction: column;
+}
+.atlasPane {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 9px;
+  padding: 12px;
+  flex: 1;
+  min-width: 0;
+  background: #111820;
+}
+.atlasPane strong {
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.atlasPane p {
+  font-size: 11px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.atlasPane small {
+  font-size: 10px;
+  color: var(--muted);
+}
+.atlasUnread {
+  border-color: #7de2c35a;
+}
+.atlasExtra {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.atlasExtra:not(:empty) {
+  margin-top: 8px;
+}
+.atlasExtra .atlasPane {
+  flex-basis: 140px;
+}
+.activityTimeline {
+  border-left: 1px solid var(--line);
+  margin: 10px 0 10px 9px;
+  padding-left: 18px;
+}
+.timelineEvent {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  width: 100%;
+  text-align: left;
+  padding: 16px;
+  margin-bottom: 12px;
+  background: var(--panel);
+  min-width: 0;
+}
+.timelineDot {
+  position: absolute;
+  left: -24px;
+  top: 22px;
+  width: 9px;
+  height: 9px;
+  background: #8b98aa;
+  border-radius: 50%;
+  box-shadow: 0 0 0 5px var(--bg);
+}
+.event-started {
+  background: var(--accent);
+}
+.event-waiting,
+.event-failed {
+  background: #f4bf75;
+}
+.event-visited {
+  background: #bca9dd;
+}
+.timelineEvent time {
+  font-size: 10px;
+  color: var(--muted);
+  min-width: 75px;
+  max-width: 100px;
+}
+.timelineEvent > div {
+  min-width: 0;
+  flex: 1;
+}
+.timelineEvent small {
+  color: var(--muted);
+  font-size: 10px;
+}
+.timelineEvent strong {
+  display: block;
+  font-size: 13px;
+  margin-top: 4px;
+  overflow-wrap: anywhere;
+}
+.timelineEvent p {
+  font-size: 11px;
+  color: var(--muted);
+  margin: 6px 0 0;
+}
+.timelineEvent.selectedNode {
+  border-color: var(--accent);
+}
+.exploreMore {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+.exploreMore p {
+  flex-basis: 100%;
+  font-size: 12px;
+}
+@media (max-width: 1250px) {
+  .agentWall {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .exploreWithInspector {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .exploreInspector {
+    position: static;
+  }
+  .exploreInspector .empty {
+    min-height: 130px;
+    padding: 25px;
+  }
+  .workspaceAtlas {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 700px) {
+  .explore {
+    padding: 16px;
+  }
+  .exploreHeader {
+    flex-wrap: wrap;
+  }
+  .exploreHeader h1 {
+    font-size: 25px;
+  }
+  .exploreHeader > div {
+    flex: 1;
+  }
+  .exploreSync {
+    margin-left: 0;
+    padding: 0;
+  }
+  .exploreModes {
+    gap: 6px;
+  }
+  .exploreModes button {
+    font-size: 11px;
+    padding: 9px;
+    flex: 1 0 40%;
+  }
+  .exploreFilters {
+    gap: 8px;
+  }
+  .exploreFilters > label:not(.exploreSearch) {
+    flex: 1;
+    min-width: 0;
+  }
+  .exploreCoverage {
+    align-items: flex-start;
+  }
+  .agentWall {
+    grid-template-columns: 1fr;
+  }
+  .projectMap {
+    padding: 14px;
+    min-width: 300px;
+  }
+  .projectIsland {
+    padding: 12px;
+  }
+  .mapViewport {
+    max-height: 65vh;
+  }
+  .mapToolbar > span:first-child {
+    flex-basis: 100%;
+  }
+  .timelineEvent {
+    flex-wrap: wrap;
+    padding: 12px;
+    gap: 8px;
+  }
+  .timelineEvent time {
+    flex-basis: 100%;
+    max-width: none;
+  }
+  .timelineEvent > div {
+    flex-basis: 65%;
+  }
+  .atlasSplit {
+    flex-wrap: wrap;
+  }
+  .atlasPane {
+    flex-basis: 100px;
+  }
+  .exploreHeader .muted {
+    font-size: 12px;
+  }
+}
+@media (max-width: 700px) {
+  .exploreFilters .exploreSearch {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+  .exploreFilters > label:not(.exploreSearch) {
+    flex: 1 1 calc(50% - 8px);
+    min-width: 0;
+  }
+  .exploreFilters select {
+    width: 100%;
+    min-width: 0;
+  }
+  .exploreSync {
+    flex-basis: 100%;
+  }
+  .exploreHeader > div {
+    min-width: 0;
+  }
+}

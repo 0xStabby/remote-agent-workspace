@@ -1,0 +1,77 @@
+.inlineActivity {
+  margin: 8px 0 22px;
+  color: var(--muted);
+  font-size: 14px;
+  min-width: 0;
+}
+.inlineActivity > summary {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  list-style: none;
+  width: fit-content;
+  min-height: 36px;
+}
+.inlineActivity > summary::-webkit-details-marker {
+  display: none;
+}
+.inlineActivity > summary svg {
+  transition: transform 0.15s;
+}
+.inlineActivity[open] > summary svg {
+  transform: rotate(90deg);
+}
+.inlineActivity > summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+.activityLabel.isLoading {
+  background: linear-gradient(100deg, var(--muted) 20%, var(--text, #eef4fa) 45%, var(--muted) 70%);
+  background-size: 250% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  animation: thinkingShimmer 2.2s linear infinite;
+}
+@keyframes thinkingShimmer {
+  from {
+    background-position: 140% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+.inlineActivityBody {
+  border-left: 2px solid var(--line);
+  padding: 2px 14px;
+  margin-top: 5px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.inlineActivityBody p {
+  margin: 6px 0;
+}
+.inlineActivityDetail {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--text);
+}
+.inlineActivityFreshness,
+.inlineActivityTime {
+  font-size: 12px;
+}
+.inlineActivity.needsInput > summary {
+  color: var(--warning, #f4bf75);
+}
+@media (prefers-reduced-motion: reduce) {
+  .activityLabel.isLoading {
+    animation: none;
+    background: none;
+    color: var(--muted);
+  }
+  .inlineActivity > summary svg {
+    transition: none;
+  }
+}

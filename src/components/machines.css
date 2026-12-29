@@ -1,0 +1,203 @@
+dialog.machines {
+  width: min(510px, 94vw);
+  max-height: 88dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+  color: var(--text, #dce4ee);
+  background: var(--panel, #191f26);
+  border: 1px solid #394650;
+  border-radius: 16px;
+  padding: 20px;
+  margin: auto;
+}
+.machines::backdrop {
+  background: #03070ab8;
+}
+.machines header,
+.machines article,
+.machines footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.machines header {
+  margin-bottom: 18px;
+}
+.machines h2,
+.machines h3,
+.machines p {
+  margin: 0;
+}
+.machines h3 {
+  font-size: 14px;
+  color: var(--accent, #79dfbd);
+}
+.machines section {
+  margin-top: 22px;
+}
+.machines article {
+  padding: 14px 0;
+  border-bottom: 1px solid #35414b;
+  font-size: 14px;
+}
+.machines article div,
+.machines form {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.machines small {
+  display: block;
+  color: var(--muted, #a4b3c2);
+  font-size: 12px;
+  line-height: 1.5;
+  margin-top: 3px;
+}
+.machines button {
+  flex-shrink: 0;
+  min-height: 40px;
+}
+.machines form {
+  display: grid;
+  gap: 12px;
+  background: #101419;
+  border: 1px solid #35414b;
+  padding: 16px;
+  border-radius: 10px;
+  font-size: 14px;
+}
+.machines label {
+  display: grid;
+  min-width: 0;
+  gap: 6px;
+}
+.machines input,
+.machines select {
+  min-width: 0;
+  width: 100%;
+  font-size: 16px;
+  background: #202830;
+  color: inherit;
+  padding: 10px;
+  border: 1px solid #41505e;
+  border-radius: 7px;
+}
+.machines [role='alert'] {
+  color: #ffc397;
+  margin: 10px 0;
+}
+.machines .machineProviders,
+.machines .machineFields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.machines .machineProviders [aria-pressed='true'] {
+  color: var(--accent, #79dfbd);
+  border: 1px solid currentColor;
+  background: #183431;
+}
+.machines .machineFields {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  font-size: 12px;
+}
+.machines .machineBoot {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 35px;
+}
+.machines .machineBoot input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent, #79dfbd);
+}
+.machines form > * {
+  min-width: 0;
+}
+.machines form a {
+  color: var(--accent, #79dfbd);
+}
+.machineSetup {
+  padding: 10px 0;
+  font-size: 14px;
+}
+.machineSetup summary {
+  cursor: pointer;
+  padding: 6px 0;
+}
+.machineSetup > :is(label, small, button) {
+  display: block;
+  margin-top: 10px;
+  overflow-wrap: anywhere;
+}
+.machines .machineProviders button {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.machines .registeredHost {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  row-gap: 4px;
+}
+.hostResources {
+  grid-column: 1/-1;
+  min-width: 0;
+}
+.hostResources summary {
+  width: fit-content;
+  cursor: pointer;
+  color: var(--accent, #79dfbd);
+  padding: 10px 0;
+  font-size: 13px;
+}
+.resourceGauge {
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 3px 8px;
+  margin: 12px 0;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.resourceGauge span:nth-child(2) {
+  text-align: right;
+}
+.resourceGauge meter {
+  grid-column: 1/-1;
+  width: 100%;
+  height: 12px;
+}
+.resourceTrend {
+  display: flex;
+  align-items: end;
+  gap: 2px;
+  height: 42px;
+  background: #80808018;
+}
+.resourceTrend span {
+  flex: 1;
+  max-width: 12px;
+  background: var(--accent, #79dfbd);
+}
+.machinePower {
+  display: grid;
+  gap: 8px;
+  margin-top: 8px;
+  min-width: 0;
+}
+.machinePower > div {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.machines .cloneRepository {
+  grid-column: 1 / -1;
+  min-width: 0;
+  margin-top: 6px;
+}
+.machines button.cloneRepository {
+  justify-self: start;
+}
+.machines .cloneRepository footer {
+  flex-wrap: wrap;
+}
