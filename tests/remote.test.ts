@@ -142,7 +142,7 @@ test('oversized artifacts page across UTF-8 boundaries and download byte-for-byt
   });
   expect(download.status).toBe(0);
   expect(Number(download.stdout.subarray(0, 20).toString())).toBe(data.length);
-  expect(download.stdout.subarray(20).equals(data)).toBe(true);
+  expect(download.stdout.subarray(60).equals(data)).toBe(true);
 });
 
 test('directory picker includes contained directory aliases and rejects escaping or invalid links', () => {
@@ -166,4 +166,33 @@ test('directory picker includes contained directory aliases and rejects escaping
     'outside configured roots',
   );
   expect(call({ root: join(root, 'missing'), op: 'directories' }).error).toContain('unavailable');
+});
+
+test('video previews skip file data and stream only the requested bytes', () => {
+  const { root, call } = fixture();
+  const path = 'clip.mp4';
+  writeFileSync(join(root, path), '0123456789');
+  expect(call({ op: 'artifactInfo', path })).toEqual({});
+  for (const [first, last, start, bytes] of [
+    ['0', '1', 0, '01'],
+    ['7', '', 7, '789'],
+    ['', '4', 6, '6789'],
+    ['8', '15', 8, '89'],
+    ['10', '', 10, ''],
+  ] as const) {
+    const result = spawnSync('python3', ['server/remote.py'], {
+      input: JSON.stringify({
+        op: 'artifactDownload',
+        root,
+        allowedRoots: [root],
+        path,
+        range: [first, last],
+      }),
+      encoding: 'utf8',
+    });
+    expect(result.status).toBe(0);
+    expect(Number(result.stdout.slice(20, 40))).toBe(start);
+    expect(Number(result.stdout.slice(40, 60))).toBe(bytes.length);
+    expect(result.stdout.slice(60)).toBe(bytes);
+  }
 });

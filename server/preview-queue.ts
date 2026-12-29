@@ -40,7 +40,7 @@ export async function retryPreviewRead<T>(read: () => Promise<T>): Promise<T> {
 export function readPreview(
   host: Host,
   path: string,
-  op: 'read' | 'artifactRead' | 'artifactPage' | 'imageRead',
+  op: 'read' | 'artifactRead' | 'artifactPage' | 'artifactInfo' | 'imageRead',
   page?: number,
   pageText?: boolean,
 ) {

@@ -1,6 +1,7 @@
 import { test, expect, vi } from 'vitest';
 import Fastify from 'fastify';
 vi.mock('../server/remote.js', () => ({
+  downloadArtifact: vi.fn(),
   remote: vi.fn(async (_host, root, input) => ({
     data: Buffer.from(
       input.path.endsWith('.png')
@@ -9,7 +10,7 @@ vi.mock('../server/remote.js', () => ({
     ).toString('base64'),
   })),
 }));
-import { remote } from '../server/remote.js';
+import { remote, downloadArtifact } from '../server/remote.js';
 import { artifactFile, artifactRoutes } from '../server/artifacts.js';
 import { artifactUrl, conversationFileHref, localFileLink } from '../src/lib/artifacts.js';
 const host: any = { id: 'app-dev', roots: ['/home/dev'] };
@@ -66,6 +67,51 @@ test('HTML previews sandbox scripts, embed local images and link back to the hos
     expect(
       (await app.inject('/api/artifacts/resolve?path=/home/dev/report.md')).json().hosts[0].id,
     ).toBe('app-dev');
+  } finally {
+    await app.close();
+  }
+});
+
+test('MP4 content supports browser range probes, seeking and separate downloads', async () => {
+  const app = Fastify();
+  artifactRoutes(
+    app,
+    () => host,
+    () => [],
+  );
+  const url = '/api/artifacts/content?host=app-dev&path=/clip.MP4';
+  const stream = (start: bigint, bytes: string) => ({
+    size: 10n,
+    start,
+    length: BigInt(bytes.length),
+    body: (async function* () {
+      yield Buffer.from(bytes);
+    })(),
+  });
+  try {
+    expect((await app.inject(url.replace('content', 'read'))).json().type).toBe('video/mp4');
+    vi.mocked(downloadArtifact).mockResolvedValueOnce(stream(0n, '01'));
+    const probe = await app.inject({ url, headers: { range: 'bytes=0-1' } });
+    expect(downloadArtifact).toHaveBeenCalledWith(host, '/clip.MP4', expect.any(AbortSignal), [
+      '0',
+      '1',
+    ]);
+    expect(probe.statusCode).toBe(206);
+    expect(probe.headers).toMatchObject({
+      'accept-ranges': 'bytes',
+      'content-range': 'bytes 0-1/10',
+      'content-length': '2',
+      'content-type': 'video/mp4',
+    });
+    expect(probe.body).toBe('01');
+    vi.mocked(downloadArtifact).mockResolvedValueOnce(stream(10n, ''));
+    const pastEnd = await app.inject({ url, headers: { range: 'bytes=10-' } });
+    expect(pastEnd.statusCode).toBe(416);
+    expect(pastEnd.headers['content-range']).toBe('bytes */10');
+    vi.mocked(downloadArtifact).mockResolvedValueOnce(stream(0n, '0123456789'));
+    const download = await app.inject(url + '&download=1');
+    expect(download.headers['content-disposition']).toContain('attachment');
+    expect(download.body).toBe('0123456789');
   } finally {
     await app.close();
   }

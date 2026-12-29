@@ -228,16 +228,26 @@ try:
   out={'entries':entries}
  elif op=='list':
   out={'entries':[{'name':e.name,'directory':e.is_dir(follow_symlinks=False),'symlink':e.is_symlink()} for e in sorted(os.scandir(p),key=lambda x:(not x.is_dir(follow_symlinks=False),x.name.lower()))][:2000]}
- elif op in ('artifactRead','artifactPage') and os.path.isdir(p):
+ elif op in ('artifactRead','artifactPage','artifactInfo') and os.path.isdir(p):
   out={'entries':[{'name':e.name,'directory':e.is_dir()} for e in sorted(os.scandir(p),key=lambda x:(not x.is_dir(),x.name.lower()))][:2000]}
+ elif op=='artifactInfo':
+  if not stat.S_ISREG(os.stat(p).st_mode):raise ValueError('Select a regular file')
  elif op in ('artifactPage','artifactDownload'):
   if not stat.S_ISREG(os.stat(p).st_mode):raise ValueError('Select a regular file')
   with open(p,'rb') as f:
    size=os.fstat(f.fileno()).st_size
    if op=='artifactDownload':
     output=sys.stdout.buffer
-    output.write(f'{size:020d}'.encode('ascii'))
-    remaining=size
+    start,end=0,size
+    if q.get('range'):
+     # Resolve the requested interval against the same open file we stream.
+     first,last=q['range']
+     start=min(size,int(first)) if first else max(0,size-int(last))
+     if first and last:end=min(size,int(last)+1)
+     f.seek(start)
+    remaining=max(0,end-start)
+    output.write(f'{size:020d}{start:020d}{remaining:020d}'.encode('ascii'))
+    output.flush()
     while remaining:
      chunk=f.read(min(remaining,256*1024))
      if not chunk:sys.exit(1)

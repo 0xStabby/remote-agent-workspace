@@ -3,7 +3,12 @@ import { readFileSync } from 'node:fs';
 import { sshArgs, quote, type Host } from './rpc.js';
 const helper = readFileSync(new URL('./remote.py', import.meta.url), 'utf8');
 const repository = readFileSync(new URL('./repository.py', import.meta.url), 'utf8');
-export async function downloadArtifact(host: Host, path: string, signal: AbortSignal) {
+export async function downloadArtifact(
+  host: Host,
+  path: string,
+  signal: AbortSignal,
+  range?: string[],
+) {
   const ssh = spawn('ssh', [...sshArgs(host), `python3 -c ${quote(helper)}`], { signal });
   ssh.stderr.resume();
   ssh.stdin.on('error', () => {});
@@ -11,20 +16,26 @@ export async function downloadArtifact(host: Host, path: string, signal: AbortSi
     ssh.once('error', () => resolve(null));
     ssh.once('close', resolve);
   });
-  ssh.stdin.end(JSON.stringify({ op: 'artifactDownload', root: '/', allowedRoots: ['/'], path }));
+  ssh.stdin.end(
+    JSON.stringify({ op: 'artifactDownload', root: '/', allowedRoots: ['/'], path, range }),
+  );
   const chunks = ssh.stdout[Symbol.asyncIterator]();
   try {
     let header = Buffer.alloc(0);
-    while (header.length < 20) {
+    const headerSize = 60; // Three fixed-width decimal fields before the raw bytes.
+    while (header.length < headerSize) {
       const next = await chunks.next();
       if (next.done) throw new Error('Could not open file for download');
       header = Buffer.concat([header, next.value]);
     }
-    const size = header.subarray(0, 20).toString('ascii');
-    if (!/^\d{20}$/.test(size)) throw new Error('Invalid file download response');
+    const field = (offset: number) => {
+      const value = header.subarray(offset, offset + 20).toString('ascii');
+      if (!/^\d{20}$/.test(value)) throw new Error('Invalid file download response');
+      return BigInt(value);
+    };
     async function* body() {
       try {
-        if (header.length > 20) yield header.subarray(20);
+        if (header.length > headerSize) yield header.subarray(headerSize);
         for (let next = await chunks.next(); !next.done; next = await chunks.next())
           yield next.value;
         if ((await exited) !== 0) throw new Error('File download interrupted');
@@ -32,7 +43,7 @@ export async function downloadArtifact(host: Host, path: string, signal: AbortSi
         ssh.kill();
       }
     }
-    return { size: BigInt(size).toString(), body: body() };
+    return { size: field(0), start: field(20), length: field(40), body: body() };
   } catch (error) {
     ssh.kill();
     throw error;

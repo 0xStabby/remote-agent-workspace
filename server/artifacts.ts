@@ -21,6 +21,7 @@ const mime: Record<string, string> = {
   '.md': 'text/markdown',
   '.markdown': 'text/markdown',
   '.json': 'application/json',
+  '.mp4': 'video/mp4',
   '.pdf': 'application/pdf',
   '.xlsx': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
   '.zip': 'application/zip',
@@ -31,15 +32,17 @@ export async function artifactFile(host: Host, path: string, page?: number) {
   const normalized = posix.resolve(path);
   const type = mime[posix.extname(normalized).toLowerCase()] || 'text/plain';
   const result =
-    page === undefined
-      ? await readPreview(host, normalized, 'artifactRead')
-      : await readPreview(
-          host,
-          normalized,
-          'artifactPage',
-          page,
-          type === 'text/plain' || type === 'application/json',
-        );
+    type === 'video/mp4'
+      ? await readPreview(host, normalized, 'artifactInfo')
+      : page === undefined
+        ? await readPreview(host, normalized, 'artifactRead')
+        : await readPreview(
+            host,
+            normalized,
+            'artifactPage',
+            page,
+            type === 'text/plain' || type === 'application/json',
+          );
   const pagination =
     result.size === undefined
       ? undefined
@@ -130,17 +133,41 @@ export function artifactRoutes(
       'Content-Security-Policy',
       "sandbox allow-scripts allow-popups allow-popups-to-escape-sandbox; default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'self'",
     );
-    if (q.download) {
-      const path = posix.resolve(q.path),
-        controller = new AbortController();
+    const path = posix.resolve(q.path);
+    const video = !q.download && posix.extname(path).toLowerCase() === '.mp4';
+    if (q.download || video) {
+      const controller = new AbortController();
       reply.raw.once('close', () => controller.abort());
-      const file = await downloadArtifact(h, path, controller.signal);
+      // Ignore unsupported multipart ranges and serve the full representation.
+      const match =
+        video && r.method === 'GET' && !r.headers['if-range']
+          ? /^bytes=(\d{0,20})-(\d{0,20})$/i.exec(r.headers.range || '')
+          : null;
+      const range = match && (match[1] || match[2]) ? match.slice(1) : undefined;
+      const file = await downloadArtifact(h, path, controller.signal, range);
+      if (video) {
+        reply.header('Accept-Ranges', 'bytes');
+        if (range) {
+          if (!file.length)
+            return reply.code(416).header('Content-Range', `bytes */${file.size}`).send();
+          reply
+            .code(206)
+            .header(
+              'Content-Range',
+              `bytes ${file.start}-${file.start + file.length - 1n}/${file.size}`,
+            );
+        }
+        return reply
+          .type('video/mp4')
+          .header('Content-Length', file.length.toString())
+          .send(Readable.from(file.body, { objectMode: false }));
+      }
       return reply
         .header(
           'Content-Disposition',
           `attachment; filename*=UTF-8''${encodeURIComponent(posix.basename(path))}`,
         )
-        .header('Content-Length', file.size)
+        .header('Content-Length', file.size.toString())
         .type('application/octet-stream')
         .send(Readable.from(file.body, { objectMode: false }));
     }
